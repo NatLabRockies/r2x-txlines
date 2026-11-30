@@ -6,7 +6,7 @@ import pytest
 from test.models.test_input_graph import _configuration
 from transmissionlines.builders.system import assemble_line_into_system
 from transmissionlines.io.osm import line_from_circuit, read_power, route_geometry
-from transmissionlines.io.osm_circuits import assemble_circuits
+from transmissionlines.io.osm_circuits import _pair_by_name, assemble_circuits
 from transmissionlines.models.assets import CrossSectionTransmissionLine, RoutedTransmissionLine
 from transmissionlines.models.common import Bus
 from transmissionlines.system import TransmissionLineSystem
@@ -21,6 +21,7 @@ _NODES = {
     40: (-77.001, 37.999), 41: (-76.9995, 37.999), 42: (-76.9995, 38.001), 43: (-77.001, 38.001),
     30: (-76.961, 37.999), 31: (-76.959, 37.999), 32: (-76.959, 38.001), 33: (-76.961, 38.001),
     6: (-76.97, 38.01), 7: (-76.98, 38.02), 8: (-76.975, 38.0005), 9: (-76.975, 37.9995),
+    10: (-76.96, 37.99),
 }
 _TOWER = {"power": "tower", "structure": "lattice", "line_attachment": "suspension"}
 _NODE_TAGS = {2: _TOWER, 3: {"power": "tower", "line_attachment": "anchor"}, 4: _TOWER}
@@ -69,9 +70,7 @@ def test_split_line_joins_into_one_circuit_between_substations(tmp_path) -> None
     assert (circuit.to_bus.name, circuit.to_bus.substation_ref) == ("Bravo", "relation/60")
     lon, lat = circuit.to_bus.location
     assert -76.961 < lon < -76.959 and 37.999 < lat < 38.001  # inside substation Bravo
-    assert (circuit.voltage_kv, circuit.frequency_hz, circuit.circuits, circuit.subconductor_count) == (
-        230, 60, 1, 2,
-    )
+    assert (circuit.voltage_kv, circuit.circuits, circuit.subconductor_count) == (230, 1, 2)
     assert circuit.provenance["subconductor_count"] == "osm:wires"
     assert route_geometry(circuit).coordinates[-1] == _NODES[5]
 
@@ -249,3 +248,44 @@ def test_junction_near_a_substation_is_not_its_end(tmp_path) -> None:
         if end == _NODES[2]
     ]
     assert len(ends_at_junction) == 3 and ends_at_junction == [None, None, None]
+
+
+@pytest.mark.parametrize("frequency", ["0", "25", "60;0"])
+def test_lines_off_the_grid_frequency_are_skipped(tmp_path, frequency) -> None:
+    path = _osm(tmp_path, _way(10, [1, 2, 3, 4, 5], {**_LINE, "frequency": frequency}))
+
+    assert assemble_circuits(read_power(path)) == []
+
+
+def test_branch_tapping_mid_way_is_not_a_dead_end(tmp_path) -> None:
+    # Branch 11 starts on trunk 10's interior node 2, ~830 m from Alpha: within reach,
+    # but it ends at the tap, not at Alpha.
+    path = _osm(tmp_path, _way(10, [1, 2, 3, 4, 5], _LINE), _way(11, [2, 6], _LINE))
+
+    circuits = {c.way_ids: c for c in assemble_circuits(read_power(path), dead_end_reach_m=1000)}
+
+    assert circuits[(11,)].from_bus is None and circuits[(11,)].to_bus is None
+    assert (circuits[(10,)].from_bus.name, circuits[(10,)].to_bus.name) == ("Alpha", "Bravo")
+
+
+def test_pairing_takes_best_name_matches_first() -> None:
+    names = {"unnamed": None, "left A": "A", "right A": "A", "right B": "B"}
+
+    pairs = _pair_by_name(["unnamed", "left A"], ["right A", "right B"], names.get)
+
+    assert sorted(pairs) == [("left A", "right A"), ("unnamed", "right B")]
+
+
+def test_circuits_keep_their_names_through_a_shared_double_circuit_way(tmp_path) -> None:
+    # A (from Alpha) and B (from node 7) share double-circuit way 14 from node 3 to 4, then
+    # split with B listed first: A must continue to Bravo, B to node 10.
+    double = {**_LINE, "cables": "6", "circuits": "2", "name": "A & B"}
+    path = _osm(
+        tmp_path, _way(10, [1, 2, 3], {**_LINE, "name": "A"}), _way(13, [7, 6, 3], {**_LINE, "name": "B"}),
+        _way(14, [3, 4], double), _way(11, [4, 10], {**_LINE, "name": "B"}), _way(12, [4, 5], {**_LINE, "name": "A"}),
+    )
+
+    circuits = {frozenset(c.way_ids): c for c in assemble_circuits(read_power(path))}
+
+    assert circuits.keys() == {frozenset({10, 14, 12}), frozenset({13, 14, 11})}
+    assert circuits[frozenset({10, 14, 12})].to_bus.name == "Bravo"

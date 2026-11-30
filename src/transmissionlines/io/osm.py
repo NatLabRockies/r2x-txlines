@@ -26,6 +26,9 @@ SUPPORT_POWER = frozenset({"tower", "pole", "portal", "terminal"})
 # Wiring inside substations, not lines between them.
 SUBSTATION_LINES = frozenset({"busbar", "bay", "internal"})
 WIRES_PER_PHASE = {"single": 1, "double": 2, "triple": 3, "quad": 4}
+# North American grid frequency. Lines tagged with any other frequency, such as HVDC (0) or
+# 25 Hz railway feeders, are not AC grid lines and are skipped when reading.
+GRID_FREQUENCY_HZ = 60.0
 
 
 @dataclass(frozen=True)
@@ -61,7 +64,8 @@ def read_power(*paths: str | PathLike[str]) -> OsmPower:
     """Read power lines, supports and substations (ways and multipolygons) from OSM files.
 
     Several files, such as neighbouring state extracts, are combined; objects crossing
-    their shared border appear in each and are kept once.
+    their shared border appear in each and are kept once. Lines tagged with a ``frequency``
+    other than :data:`GRID_FREQUENCY_HZ` are skipped.
     """
     import osmium
     from shapely import wkb
@@ -81,7 +85,7 @@ def read_power(*paths: str | PathLike[str]) -> OsmPower:
             if obj.is_node() and power in SUPPORT_POWER:
                 supports[obj.id] = Support(obj.id, (obj.location.lon, obj.location.lat), tags)
             elif (obj.is_way() and power in LINE_POWER and tags.get("line") not in SUBSTATION_LINES
-                  and all(n.location.valid() for n in obj.nodes)):
+                  and _on_grid(tags) and all(n.location.valid() for n in obj.nodes)):
                 ways[obj.id] = PowerWay(
                     obj.id, tags, tuple(n.ref for n in obj.nodes), tuple((n.lon, n.lat) for n in obj.nodes),
                 )
@@ -89,6 +93,17 @@ def read_power(*paths: str | PathLike[str]) -> OsmPower:
                 ref = f"{'way' if obj.from_way() else 'relation'}/{obj.orig_id()}"
                 substations[ref] = Substation(ref, tags, wkb.loads(factory.create_multipolygon(obj), hex=True))
     return OsmPower(list(ways.values()), supports, list(substations.values()))
+
+
+def _on_grid(tags: dict[str, str]) -> bool:
+    """Return whether every ``frequency`` a way lists, if any, is the grid frequency."""
+    for value in split_values(tags.get("frequency")):
+        try:
+            if float(value) != GRID_FREQUENCY_HZ:
+                return False
+        except ValueError:
+            return False
+    return True
 
 
 def voltage_list(tags: dict[str, str]) -> list[float | None]:
@@ -181,7 +196,6 @@ class CircuitRecord:
     towers: tuple[TowerRecord, ...]
     from_bus: BusRecord | None
     to_bus: BusRecord | None
-    frequency_hz: float | None
     circuits: int | None
     subconductor_count: int | None
     tags: dict[str, str]  # tags every joined way agrees on
@@ -198,7 +212,6 @@ def line_from_circuit(
     configuration: TowerConfiguration,
     *,
     earth_resistivity_ohm_m: float = 100.0,
-    default_frequency_hz: float = 60.0,
     default_structure_form: str = "lattice",
 ) -> RoutedTransmissionLine | CrossSectionTransmissionLine:
     """Build the line a circuit record supports, every tower using ``configuration``.
@@ -211,7 +224,7 @@ def line_from_circuit(
     """
     electrical = dict(
         name=record.circuit_id, nominal_voltage_kv=record.voltage_kv,
-        nominal_frequency_hz=record.frequency_hz or default_frequency_hz,
+        nominal_frequency_hz=GRID_FREQUENCY_HZ,
         earth_resistivity_ohm_m=earth_resistivity_ohm_m,
     )
     if not (record.from_bus and record.to_bus and record.towers):
@@ -264,6 +277,6 @@ def line_from_circuit(
 
 
 __all__ = [
-    "BusRecord", "CircuitRecord", "OsmPower", "PowerWay", "Substation", "Support", "TowerRecord",
+    "GRID_FREQUENCY_HZ", "BusRecord", "CircuitRecord", "OsmPower", "PowerWay", "Substation", "Support", "TowerRecord",
     "line_from_circuit", "read_power", "route_geometry",
 ]

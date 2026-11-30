@@ -7,6 +7,7 @@ feed. :func:`assemble_circuits` undoes those to give one
 the substations it connects where it can find them. Needs the ``osm`` extra.
 """
 
+import re
 from collections import defaultdict
 from dataclasses import replace
 from math import asin, cos, hypot, radians, sin, sqrt
@@ -77,14 +78,16 @@ def assemble_circuits(
     records = []
     for kv, ways in by_voltage.items():
         ways = _fold_phases(ways, substation_at)
-        ends_at = defaultdict(int)
+        # A dead end touches no other way of its voltage, not even mid-way: a branch tapping
+        # the middle of another way ends at the tap, not at a substation nearby.
+        touches = defaultdict(int)
         for way in ways:
-            ends_at[way.node_ids[0]] += 1
-            ends_at[way.node_ids[-1]] += 1
+            for node_id in way.node_ids:
+                touches[node_id] += 1
 
-        def bus_at(node_id: int, coordinate: Coordinate, kv=kv, ends_at=ends_at) -> BusRecord | None:
+        def bus_at(node_id: int, coordinate: Coordinate, kv=kv, touches=touches) -> BusRecord | None:
             station, meters = strict(node_id, coordinate)
-            if station is None and ends_at[node_id] == 1:
+            if station is None and touches[node_id] == 1:
                 station, meters = nearest(
                     coordinate, dead_end_reach_m,
                     lambda s: not voltages_kv(s.tags) or kv in voltages_kv(s.tags),
@@ -218,27 +221,47 @@ def _sides(ways, ends, slots) -> tuple[list, list] | None:
     return best
 
 
-def _pair_by_name(left: list, right: list, ways) -> list[tuple]:
-    """Pair circuit slots across a node, same names first, then names containing the other."""
+def _pair_by_name(left: list, right: list, name) -> list[tuple]:
+    """Pair circuit slots across a node: all same names first, then names containing the other.
+
+    Best matches are taken first across all slots, so the result does not depend on the
+    order slots are listed in. ``name(slot)`` gives a slot's circuit name, or None.
+    """
     def score(x, y) -> int:
-        p, q = ways[x[0]].tags.get("name"), ways[y[0]].tags.get("name")
+        p, q = name(x), name(y)
         if not p or not q:
             return 0
         return 2 if p == q else 1 if p in q or q in p else 0
 
-    pairs, free = [], list(right)
-    for x in left:
-        if not free:
-            break
-        y = max(free, key=lambda y: score(x, y))
-        free.remove(y)
-        pairs.append((x, y))
+    candidates = sorted(
+        ((score(x, y), a, b) for a, x in enumerate(left) for b, y in enumerate(right)),
+        key=lambda candidate: (-candidate[0], candidate[1], candidate[2]),
+    )
+    pairs, used_left, used_right = [], set(), set()
+    for _, a, b in candidates:
+        if a not in used_left and b not in used_right:
+            used_left.add(a)
+            used_right.add(b)
+            pairs.append((left[a], right[b]))
     return pairs
+
+
+def _slot_names(way: PowerWay, slots: int) -> list[str | None]:
+    """Name each circuit a way carries: ``A & B`` or ``A;B`` on a two-circuit way is A and B.
+
+    Each circuit keeps its own name through a shared multi-circuit way, so it rejoins the
+    right way where the circuits split again. A name that does not split into one part per
+    circuit names every circuit.
+    """
+    whole = way.tags.get("name")
+    parts = re.split(r"\s*(?:&|;)\s*", whole) if whole else []
+    return parts if len(parts) == slots else [whole] * slots
 
 
 def _slot_chains(ways: list[PowerWay], kv: float, substation_at) -> list[list[tuple[int, int, bool]]]:
     """Follow each circuit slot through nodes; chains of (way index, slot, reversed)."""
     slots = [_circuit_count(way.tags, kv) or 1 for way in ways]
+    names = [_slot_names(way, count) for way, count in zip(ways, slots)]
     at_node: dict[int, list[tuple[int, int]]] = defaultdict(list)
     for index, way in enumerate(ways):
         at_node[way.node_ids[0]].append((index, 0))
@@ -256,7 +279,7 @@ def _slot_chains(ways: list[PowerWay], kv: float, substation_at) -> list[list[tu
             if sides:
                 left = [(i, e, k) for i, e in sides[0] for k in range(slots[i])]
                 right = [(i, e, k) for i, e in sides[1] for k in range(slots[i])]
-                for x, y in _pair_by_name(left, right, ways):
+                for x, y in _pair_by_name(left, right, lambda slot: names[slot[0]][slot[2]]):
                     result[x], result[y] = y, x
             matches[node] = result
         return matches[node]
@@ -344,16 +367,14 @@ def _record(kv, chain, supports, bus_at, circuits) -> CircuitRecord:
     # Counted from the ways' circuit tags; a way without them is assumed to carry one.
     tagged = all(_circuit_count(way.tags, kv) is not None for way, _ in chain)
     provenance["circuits"] = "osm:circuits" if tagged else "assumed:untagged ways carry one"
-    frequency = next(iter(at("frequency", float)), None)
     wires = next(iter(at("wires", WIRES_PER_PHASE.get)), None)
-    for name, value, tag in (("frequency_hz", frequency, "frequency"), ("subconductor_count", wires, "wires")):
-        if value is not None:
-            provenance[name] = f"osm:{tag}"
+    if wires is not None:
+        provenance["subconductor_count"] = "osm:wires"
 
     return CircuitRecord(
         circuit_id=f"osm:way/{chain[0][0].osm_id}-{chain[-1][0].osm_id}:{kv:g}kV",
         voltage_kv=kv, way_ids=tuple(w.osm_id for w, _ in chain), route=tuple(route), towers=towers,
-        from_bus=buses[0], to_bus=buses[1], frequency_hz=frequency, circuits=circuits,
+        from_bus=buses[0], to_bus=buses[1], circuits=circuits,
         subconductor_count=wires, tags=tags, provenance=provenance,
     )
 
