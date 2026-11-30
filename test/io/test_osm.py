@@ -1,21 +1,18 @@
+from importlib.util import find_spec
 from xml.sax.saxutils import quoteattr
 
 import pytest
 
-pytest.importorskip("osmium")
+from test.models.test_input_graph import _configuration
+from transmissionlines.builders.system import assemble_line_into_system
+from transmissionlines.io.osm import line_from_circuit, read_power, route_geometry
+from transmissionlines.io.osm_circuits import assemble_circuits
+from transmissionlines.models.assets import CrossSectionTransmissionLine, RoutedTransmissionLine
+from transmissionlines.models.common import Bus
+from transmissionlines.system import TransmissionLineSystem
 
-from transmissionlines.io.osm import (  # noqa: E402
-    assemble_circuits, line_from_circuit, read_power, route_geometry,
-)
-from transmissionlines.models.assets import (  # noqa: E402
-    CrossSectionTransmissionLine, RoutedTransmissionLine,
-)
-
-from transmissionlines.builders.system import assemble_line_into_system  # noqa: E402
-from transmissionlines.models.common import Bus  # noqa: E402
-from transmissionlines.system import TransmissionLineSystem  # noqa: E402
-
-from test.models.test_input_graph import _configuration  # noqa: E402
+# Reading OSM files needs the optional ``osm`` extra (osmium, shapely); skip without it.
+pytestmark = pytest.mark.skipif(find_spec("osmium") is None, reason="needs the osm extra")
 
 # Substation A is a closed way around node 1; substation B is a multipolygon relation
 # around node 5. The line 1-2-3-4-5 is split at 3 into two ways, the second drawn backwards.
