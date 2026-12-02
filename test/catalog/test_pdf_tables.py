@@ -18,7 +18,7 @@ SOURCES = {  # fixture: (pdf, rows per page)
     "acsr_aw": (RAW / "southwire/ACSR_AW.pdf", {2: 36, 3: 25}),
     "aac": (RAW / "southwire/AAC.pdf", {2: 37, 3: 19}),
     "acss": (RAW / "southwire/ACSS.pdf", {2: 35, 3: 29}),
-    "accc": (RAW / "ACCC_electrical_data_ctc.pdf", {1: 28}),
+    "accc": (RAW / "ctcglobal/ACCC_ctc_us_size_us_units.pdf", {1: 28}),
     "acsr_tw": (RAW / "southwire/ACSR_TW.pdf", {2: 20, 3: 20}),
     "acss_tw": (RAW / "southwire/ACSS TW.pdf", {2: 23, 3: 16}),
     "acss_hs285_tw": (RAW / "southwire/ACSS Hs285.pdf", {3: 38, 4: 38, 5: 34, 6: 34}),
@@ -56,6 +56,16 @@ def test_row_identity_and_units() -> None:
         "ACSS/HS285/TW:diameter-equal:403.4:unnamed:type-16:electrical",
     }
     assert any(row.row_key == "ACSS/HS285/TW:diameter-equal:1758.6:pee dee:type-7:geometry" for row in hs285)
+
+
+@pytest.mark.parametrize("filename", ["ACCC_electrical_data_ctc.pdf", "ACCC_ctc_us_size.pdf"])
+def test_legacy_accc_pdf_filename_remains_supported(tmp_path: Path, filename: str) -> None:
+    legacy = tmp_path / filename
+    legacy.write_bytes(SOURCES["accc"][0].read_bytes())
+
+    assert [row.row_key for row in extract(legacy)] == [
+        row.row_key for row in extract(SOURCES["accc"][0])
+    ]
 
 
 def test_redacted_cell_stays_missing_without_shifting_columns(tmp_path: Path) -> None:

@@ -28,7 +28,7 @@ PINNED_SOURCES = {
     "data/raw/conductors/southwire/ACSS.pdf": "9babdd90889e32e01ecde6fb7ca628c9456576282001f20d9a559df5e5e3c669",
     "data/raw/conductors/southwire/ACSS TW.pdf": "590cf5d520a113cba11fe9b0d480cdc444d9b528cde8cf0e51f15cdf43b6258b",
     "data/raw/conductors/southwire/ACSS Hs285.pdf": "14dbe01443dd5f3051bc4314527765d8b7ac12e31315e7c9a295201e569a8b9b",
-    "data/raw/conductors/ACCC_electrical_data_ctc.pdf": "8f31bcbc7c3fc513b6998fba159045157894831a20b5e5ebf13d0556dad482d3",
+    "data/raw/conductors/ctcglobal/ACCC_ctc_us_size_us_units.pdf": "8f31bcbc7c3fc513b6998fba159045157894831a20b5e5ebf13d0556dad482d3",
 }
 
 
@@ -107,7 +107,7 @@ def build_conductor_catalog(root: str | Path, output: str | Path) -> dict[str, A
         root / "data/raw/Tower_geometries_DB.xlsx", southwire / "AAC.pdf",
         southwire / "ACSR.pdf", southwire / "ACSR_AW.pdf", southwire / "ACSR_TW.pdf",
         southwire / "ACSS.pdf", southwire / "ACSS TW.pdf", southwire / "ACSS Hs285.pdf",
-        raw / "ACCC_electrical_data_ctc.pdf",
+        raw / "ctcglobal/ACCC_ctc_us_size_us_units.pdf",
     ]
     source_info = []
     for path in sources:

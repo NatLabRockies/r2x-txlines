@@ -44,7 +44,7 @@
       "sha256": "14dbe01443dd5f3051bc4314527765d8b7ac12e31315e7c9a295201e569a8b9b"
     },
     {
-      "path": "data/raw/conductors/ACCC_electrical_data_ctc.pdf",
+      "path": "data/raw/conductors/ctcglobal/ACCC_ctc_us_size_us_units.pdf",
       "sha256": "8f31bcbc7c3fc513b6998fba159045157894831a20b5e5ebf13d0556dad482d3"
     }
   ],
@@ -191,7 +191,7 @@
         "sha256"
       ],
       "row_count": 9,
-      "sha256": "c60ff635a4ae2a1a2001b7de740a2f5fd6fc21db0eb0bdc81ece719dd9d44b73"
+      "sha256": "8d84fcb29f7ce257d6df5a8a977510c97b218f575f4887d982b5fdfb81187c6e"
     },
     "state_borders": {
       "columns": [

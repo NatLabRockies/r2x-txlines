@@ -14,6 +14,10 @@ from transmissionlines.catalog.validation import validate_catalog
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def test_bundled_v2_validates_against_current_sources() -> None:
+    assert validate_catalog(ROOT / "data/catalog/v2", source_root=ROOT) == []
+
+
 def test_build_v2_preserves_v1_and_publishes_auditable_conductors(tmp_path: Path) -> None:
     v1 = ROOT / "data/catalog/v1"
     original = {file.name: file.read_bytes() for file in v1.iterdir() if file.is_file()}

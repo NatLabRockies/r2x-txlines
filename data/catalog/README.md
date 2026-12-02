@@ -30,6 +30,7 @@ workbook and eight PDF checksums. Its manifest contains source and table hashes,
 schema and parser versions, and row counts. `conductor_provenance.parquet` retains
 field-level source cells and derivation notes; `conductor_issues.parquet` retains
 the printed TW differences, absent ULS strengths, and rejected Bluebird transfer.
+The ACCC source is the [CTC US-size PDF](../raw/conductors/ctcglobal/ACCC_ctc_us_size_us_units.pdf).
 `conductor_crosswalk.parquet` maps only unique exact legacy identities and records
 unmapped, ambiguous, and excluded cases for audit only. Unresolved rows remain
 unmapped; reviewing them is not required for new v2 selections.

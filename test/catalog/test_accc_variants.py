@@ -11,7 +11,7 @@ from transmissionlines.catalog.pdf_tables import extract
 from transmissionlines.catalog.accc_variants import stage_accc_variants
 
 
-PDF = Path(__file__).resolve().parents[2] / "data/raw/conductors/ACCC_electrical_data_ctc.pdf"
+PDF = Path(__file__).resolve().parents[2] / "data/raw/conductors/ctcglobal/ACCC_ctc_us_size_us_units.pdf"
 
 
 def test_accc_variant_ids_and_strengths_are_source_backed() -> None:

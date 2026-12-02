@@ -67,7 +67,7 @@ def test_projection_retains_transferred_area_and_published_strength_sources() ->
 
 
 def test_projection_retains_uls_assumptions_and_absent_values() -> None:
-    irving = next(row for row in extract(BASE / "ACCC_electrical_data_ctc.pdf")
+    irving = next(row for row in extract(BASE / "ctcglobal/ACCC_ctc_us_size_us_units.pdf")
                   if row.codeword == "IRVING")
     staged = resolve_areas(stage_sources(accc=[irving]))
     candidate = next(item for item in staged.records if item.candidate.variant == "uls")
