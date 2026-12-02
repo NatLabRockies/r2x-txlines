@@ -4,12 +4,6 @@
   "normalization": "PDF source row keys and explicit strength variants; no workbook conductor values",
   "parser_version": "1.28.2",
   "schema_version": "5.0.0",
-  "supplemental_conductor_costs": {
-    "file": "refa_conductor_costs.csv",
-    "sha256": "1d2e05ef3be08a156e75a7d8e8e7b3937078479f2e3b24da6583bb889e203253",
-    "source": "conductors_template.xlsx",
-    "source_sha256": "a058996c0301f65dd1f3044515b39d4091128eb1387a827b1a91aa04b0e63714"
-  },
   "sources": [
     {
       "path": "data/raw/Tower_geometries_DB.xlsx",
@@ -46,6 +40,10 @@
     {
       "path": "data/raw/conductors/ctcglobal/ACCC_ctc_us_size_us_units.pdf",
       "sha256": "8f31bcbc7c3fc513b6998fba159045157894831a20b5e5ebf13d0556dad482d3"
+    },
+    {
+      "path": "data/raw/conductors/ctcglobal/ACCC_ctc_international_size_us_units.pdf",
+      "sha256": "26e59b51deea69ce49ef6d3e5286da00e7e1ac9f27d9fe3515f53b04fbc16362"
     }
   ],
   "tables": {
@@ -79,8 +77,8 @@
         "field",
         "source_values"
       ],
-      "row_count": 40,
-      "sha256": "4fd0dc3daaa3fd0c4ebd923f2f8ac46d702116a059071277920345d9baac94b3"
+      "row_count": 54,
+      "sha256": "8940cfae78d7621d37cb24bc26854cbf8b54570ca4fc955fda598a15b7d5466b"
     },
     "conductor_provenance": {
       "columns": [
@@ -98,8 +96,8 @@
         "input_fields",
         "note"
       ],
-      "row_count": 11692,
-      "sha256": "1f0d5c91ccda7b0e96be6e48b36e20ee52d91f6158a0a9a6dcada809408d9f46"
+      "row_count": 12780,
+      "sha256": "c1c7a5567c32b92f3b0ca8e34100c65d1cf016f9c99bae790615f722a0c139d1"
     },
     "conductors": {
       "columns": [
@@ -138,8 +136,8 @@
         "ampacity_200c_a",
         "ampacity_250c_a"
       ],
-      "row_count": 641,
-      "sha256": "1ef9af2332f862ed558d7361333536fa251a1f2df2aac3d218655e6c67b582db"
+      "row_count": 709,
+      "sha256": "67ae3ccd830b9044b1fc5e147abdabc888aeba0aac89d16dba9f5a7f321383d0"
     },
     "ground_wire_positions": {
       "columns": [
@@ -190,8 +188,8 @@
         "path",
         "sha256"
       ],
-      "row_count": 9,
-      "sha256": "8d84fcb29f7ce257d6df5a8a977510c97b218f575f4887d982b5fdfb81187c6e"
+      "row_count": 10,
+      "sha256": "acda8a4930c7b66f640679af9e8daaffb362cbb61093b05909c54515b577ef46"
     },
     "state_borders": {
       "columns": [

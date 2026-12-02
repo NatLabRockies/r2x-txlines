@@ -66,3 +66,18 @@ def test_accc_duplicate_variant_ids_are_rejected() -> None:
 
 def test_accc_empty_source_does_not_generate_variants() -> None:
     assert stage_accc_variants([]) == []
+
+
+def test_international_variants_match_each_printed_strength() -> None:
+    rows = extract(PDF.with_name("ACCC_ctc_international_size_us_units.pdf"))
+    variants = stage_accc_variants(rows)
+    by_id = {variant.record_id: variant for variant in variants}
+    assert len(variants) == 68
+    for row in rows:
+        standard = by_id[f"{row.row_key}:standard"]
+        assert standard.rated_strength_lb == row.numeric("strength_standard_klbf") * 1000
+        uls_strength = row.numeric("strength_uls_klbf")
+        uls_id = f"{row.row_key}:uls"
+        assert (uls_id in by_id) == (uls_strength is not None)
+        if uls_strength is not None:
+            assert by_id[uls_id].rated_strength_lb == uls_strength * 1000

@@ -194,6 +194,10 @@ _ACCC = (
     ("commonly_replaces", "Commonly Replaces / Size", None),
 )
 _ACCC_X = (70, 140, 161, 185, 214, 241, 268, 300, 333, 369, 401, 433, 466, 501, 531, 562, 590, 623, 657, 705)
+_ACCC_INTERNATIONAL = tuple(
+    (field, header.replace("60 Hz", "50 Hz").replace("60Hz", "50Hz"), unit)
+    for field, header, unit in _ACCC
+)
 
 _TW_SECTION = "Area Equal to Standard ACSR Sizes"
 
@@ -295,6 +299,12 @@ TABLES = {
         "ACCC", {"codeword": "(.+)", "aluminum_size_kcmil": _SIZE, "available_uls": "--|"},
         (Region(1, 82, 365, 28, _ACCC, _ACCC_X, "US customary sizes", "ACCC:{size}:{slug}",
                 anchor="aluminum_size_kcmil"),),
+        free_text=frozenset({"commonly_replaces"}), size_field="aluminum_size_kcmil",
+    ),
+    "ACCC_ctc_international_size_us_units.pdf": Table(
+        "ACCC", {"codeword": "(.+)", "aluminum_size_kcmil": _SIZE, "available_uls": "--|✓"},
+        (Region(1, 82, 490, 41, _ACCC_INTERNATIONAL, _ACCC_X, "international sizes",
+                "ACCC:{size}:{slug}", anchor="aluminum_size_kcmil"),),
         free_text=frozenset({"commonly_replaces"}), size_field="aluminum_size_kcmil",
     ),
     "ACSR_TW.pdf": Table("ACSR/TW", {"codeword": "(?i)(.+)/TW", "size": _SIZE, "type_no": r"\d+"}, tuple(

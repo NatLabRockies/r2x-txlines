@@ -7,22 +7,12 @@ from typing import Any
 import pandas as pd
 
 from transmissionlines.builders.line import conductor_gmr_resolution
-from transmissionlines.catalog.conductor_costs import match_conductor_costs
-from transmissionlines.catalog.constants import CONDUCTOR_COST_FIELDS
 from transmissionlines.catalog.repository import CatalogRepository, NoCatalogMatch
 from transmissionlines.catalog.schemas import (
     ConductorRecord,
     GeometryRecord,
     GroundWireRecord,
 )
-
-
-class ConductorWithCosts(ConductorRecord):
-    """A conductor record with optional supplemental costs in dollars per kft."""
-
-    conductor_cost_per_kft: float | None = None
-    installation_cost_per_kft: float | None = None
-    accessories_cost_per_kft: float | None = None
 
 
 def catalog_gmr_available(row: dict[str, Any]) -> bool:
@@ -85,12 +75,8 @@ class BrowsingCatalog:
         ac_resistance_75c_max_ohm_kft: float | None = None,
         ampacity_75c_min_a: float | None = None, gmr_available: bool | None = None,
     ) -> list[dict[str, Any]]:
-        """List phase conductors satisfying exact names and inclusive bounds.
-
-        Include supplemental REFA costs in dollars per kft when uniquely matched.
-        """
+        """List phase conductors satisfying exact names and inclusive bounds."""
         frame = self.repository.table("conductors")
-        cost_report = self._conductor_cost_matches(frame)
         if family is not None:
             frame = frame[frame["family"] == family]
         _bounds(_threshold(diameter_min_in), _threshold(diameter_max_in))
@@ -113,30 +99,9 @@ class BrowsingCatalog:
             "ac_resistance_75c_ohm_kft": resistance, "ampacity_75c_a": ampacity,
             "gmr": "gmr_ft", "internal_reactance_ohm_kft": "internal_reactance_ohm_kft",
         }, self.catalog_version)
-        cost_by_id = {row["record_id"]: row for row in cost_report if row["status"] == "matched"}
         for choice in choices:
             choice["gmr_method"] = methods[choice["record_id"]]
-            costs = cost_by_id.get(choice["record_id"], {})
-            choice.update({field: costs.get(field) for field in CONDUCTOR_COST_FIELDS})
         return choices
-
-    def _conductor_cost_matches(self, conductors: pd.DataFrame) -> list[dict[str, Any]]:
-        metadata = self.repository.manifest.get("supplemental_conductor_costs")
-        if metadata is None:
-            return []
-        return match_conductor_costs(self.repository.path / metadata["file"], conductors=conductors)
-
-    def conductor_cost_matches(self) -> list[dict[str, Any]]:
-        """Report supplemental cost matches, including unmatched and ambiguous rows.
-
-        Returns
-        -------
-        list of dict
-            One row per supplemental cost entry, with a ``status`` of
-            ``matched``, ``unmatched``, or ``ambiguous``. Catalogs without a
-            declared cost supplement return an empty list.
-        """
-        return self._conductor_cost_matches(self.repository.table("conductors"))
 
     def ground_wires(
         self, *, family: str | None = None, diameter_min_in: float | None = None,
@@ -174,15 +139,11 @@ class BrowsingCatalog:
             "voltage_kv": "voltage_kv", "n_circuits": "n_circuits", "n_ground_wires": "n_ground_w",
         }, self.catalog_version)
 
-    def select(self, table: str, record_id: str) -> ConductorWithCosts | GeometryRecord | GroundWireRecord:
+    def select(self, table: str, record_id: str) -> ConductorRecord | GeometryRecord | GroundWireRecord:
         """Validate one explicitly selected equipment or geometry record."""
         row = self.repository.select_exact(table, record_id=record_id)
-        if table == "conductors":
-            matches = self.conductor_cost_matches()
-            costs = next((match for match in matches if match["record_id"] == record_id), {})
-            row.update({field: costs.get(field) for field in CONDUCTOR_COST_FIELDS})
         model = {
-            "conductors": ConductorWithCosts,
+            "conductors": ConductorRecord,
             "tower_geometries": GeometryRecord, "ground_wires": GroundWireRecord,
         }[table]
         return model.model_validate(row)
@@ -220,9 +181,6 @@ class BrowsingCatalog:
             "ac_resistance_75c_ohm_kft": "AC resistance 75 C (ohm/kft)",
             "ampacity_75c_a": "Ampacity 75 C (A)", "diameter_in": "Diameter (in)",
             "dc_resistance_ohm_kft": "DC resistance (ohm/kft)", "voltage_kv": "Voltage (kV)",
-            "conductor_cost_per_kft": "Conductor cost ($/kft)",
-            "installation_cost_per_kft": "Installation cost ($/kft)",
-            "accessories_cost_per_kft": "Accessories cost ($/kft)",
         }
         values = [[str(labels.get(key, key)) for key in columns]]
         for choice in choices[:max_rows]:

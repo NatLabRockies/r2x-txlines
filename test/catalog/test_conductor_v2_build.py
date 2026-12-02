@@ -18,6 +18,23 @@ def test_bundled_v2_validates_against_current_sources() -> None:
     assert validate_catalog(ROOT / "data/catalog/v2", source_root=ROOT) == []
 
 
+def test_bundled_v2_includes_international_accc_variants() -> None:
+    repository = CatalogRepository(ROOT / "data/catalog/v2")
+    helsinki = repository.select_exact("conductors", record_id="ACCC:297.2:helsinki:standard")
+    standard = repository.select_exact("conductors", record_id="ACCC:619.3:oslo:standard")
+    uls = repository.select_exact("conductors", record_id="ACCC:619.3:oslo:uls")
+    assert helsinki["rated_strength_lb"] == "15500.0"
+    assert standard["rated_strength_lb"] == "33300.0"
+    assert uls["rated_strength_lb"] == "39100.0"
+    assert uls["source_id"] == standard["source_id"]
+    assert repository.select_exact("conductors", record_id="ACCC:609.5:irving:uls")["rated_strength_lb"] == "39000.0"
+    provenance = repository.table("conductor_provenance")
+    source = provenance[(provenance.record_id == uls["record_id"])
+                        & (provenance.field == "rated_strength_lb")].iloc[0]
+    assert source.raw_value == "39.1"
+    assert source.source_sha256 == uls["source_id"]
+
+
 def test_build_v2_preserves_v1_and_publishes_auditable_conductors(tmp_path: Path) -> None:
     v1 = ROOT / "data/catalog/v1"
     original = {file.name: file.read_bytes() for file in v1.iterdir() if file.is_file()}
@@ -40,8 +57,8 @@ def test_build_v2_preserves_v1_and_publishes_auditable_conductors(tmp_path: Path
     provenance = pd.read_parquet(output / "conductor_provenance.parquet")
     issues = pd.read_parquet(output / "conductor_issues.parquet")
     crosswalk = pd.read_parquet(output / "conductor_crosswalk.parquet")
-    assert len(conductors) == 641
-    assert len(conductors.record_id.unique()) == 641
+    assert len(conductors) == 709
+    assert len(conductors.record_id.unique()) == 709
     assert conductors[conductors.family == "ACSR"].gmr_ft.isna().all()
     raven = conductors[conductors.record_id == "ACSR:1/0:raven:standard:6/1"].iloc[0]
     assert raven.strand_diameter_al_in == "0.1327"
@@ -54,18 +71,18 @@ def test_build_v2_preserves_v1_and_publishes_auditable_conductors(tmp_path: Path
     assert len(tw) == 216
     assert tw.dc_resistance_20c_ohm_kft.notna().all()
     assert tw.ampacity_200c_a.notna().all()
-    assert len(provenance) > 641
+    assert len(provenance) > 709
     assert set(provenance.record_id).issubset(set(conductors.record_id))
     assert set(issues.reason) >= {"tw_area_rounding_difference", "incompatible_tw_area", "missing_strength"}
     assert len(issues[issues.reason == "tw_area_rounding_difference"]) == 31
-    assert len(issues[issues.reason == "missing_strength"]) == 8
+    assert len(issues[issues.reason == "missing_strength"]) == 22
     assert len(crosswalk) == 161
     assert (crosswalk.status == "mapped").any()
     assert set(crosswalk[crosswalk.family.isin(["AAAC", "ACAR"])].status) == {"excluded_family"}
     assert crosswalk[crosswalk.status != "mapped"].new_record_id.isna().all()
     assert crosswalk[crosswalk.status == "mapped"].new_record_id.isin(conductors.record_id).all()
     assert all(source["sha256"] for source in manifest["sources"])
-    assert len(manifest["sources"]) == 9
+    assert len(manifest["sources"]) == 10
     bluebird = conductors[(conductors.family == "ACSR") & (conductors.codeword == "Bluebird")].iloc[0]
     assert bluebird.total_area_in2 == "1.8309"
     assert set(provenance[(provenance.record_id == bluebird.record_id)

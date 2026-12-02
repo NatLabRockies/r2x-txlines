@@ -38,11 +38,6 @@ def validate_catalog(path: str | Path, *, source_root: str | Path | None = None)
             source_file = Path(source_root) / source["path"]
             if not source_file.is_file() or sha256_file(source_file) != source["sha256"]:
                 errors.append(f"source checksum mismatch: {source['path']}")
-    supplement = manifest.get("supplemental_conductor_costs")
-    if supplement is not None:
-        supplement_file = root / supplement["file"]
-        if not supplement_file.is_file() or sha256_file(supplement_file) != supplement["sha256"]:
-            errors.append("supplemental conductor costs checksum mismatch")
     frames: dict[str, pd.DataFrame] = {}
     for table, metadata in manifest.get("tables", {}).items():
         file = root / f"{table}.parquet"

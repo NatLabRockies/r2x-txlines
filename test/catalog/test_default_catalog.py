@@ -7,7 +7,7 @@ def test_open_catalog_defaults_to_v2() -> None:
     catalog = open_catalog()
 
     assert catalog.catalog_version == "v2"
-    assert len(catalog.repository.table("conductors")) == 641
+    assert len(catalog.repository.table("conductors")) == 709
 
 
 def test_open_catalog_can_explicitly_select_v1() -> None:

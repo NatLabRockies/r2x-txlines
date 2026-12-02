@@ -1,0 +1,117 @@
+record_id,catalog_version,family,codeword,diameter_in,ac_resistance_75c_ohm_kft,ampacity_75c_a,gmr,internal_reactance_ohm_kft,gmr_method
+ACCC:1001.6:warsaw:standard,v2,ACCC,WARSAW,1.091,,1015,0.0368,,published
+ACCC:1001.6:warsaw:uls,v2,ACCC,WARSAW,1.091,,1015,0.0368,,published
+ACCC:1011.3:galveston:standard,v2,ACCC,GALVESTON,1.09,,1022,0.0368,,published
+ACCC:1011.3:galveston:uls,v2,ACCC,GALVESTON,1.09,,1022,0.0368,,published
+ACCC:1025.6:drake:standard,v2,ACCC,DRAKE,1.108,,1036,0.0376,,published
+ACCC:1025.6:drake:uls,v2,ACCC,DRAKE,1.108,,1036,0.0376,,published
+ACCC:1033:curlew:standard,v2,ACCC,CURLEW,1.14,,1042,0.0389,,published
+ACCC:1033:curlew:uls,v2,ACCC,CURLEW,1.14,,1042,0.0389,,published
+ACCC:1035.1:dublin:standard,v2,ACCC,DUBLIN,1.108,,1037,0.0376,,published
+ACCC:1035.1:dublin:uls,v2,ACCC,DUBLIN,1.108,,1037,0.0376,,published
+ACCC:1059.5:plano:standard,v2,ACCC,PLANO,1.127,,1050,0.0379,,published
+ACCC:1059.5:plano:uls,v2,ACCC,PLANO,1.127,,1050,0.0379,,published
+ACCC:1063.5:kolkata:standard,v2,ACCC,KOLKATA,1.127,,1058,0.0382,,published
+ACCC:1063.5:kolkata:uls,v2,ACCC,KOLKATA,1.127,,1058,0.0382,,published
+ACCC:1075.4:mahakam:standard,v2,ACCC,MAHAKAM,1.142,,1063,0.039,,published
+ACCC:1075.4:mahakam:uls,v2,ACCC,MAHAKAM,1.142,,1063,0.039,,published
+ACCC:1078.4:hamburg:standard,v2,ACCC,HAMBURG,1.127,,1061,0.0379,,published
+ACCC:1078.4:hamburg:uls,v2,ACCC,HAMBURG,1.127,,1061,0.0379,,published
+ACCC:1103:corpus-christi:standard,v2,ACCC,CORPUS CHRISTI,1.146,,1076,0.0385,,published
+ACCC:1103:corpus-christi:uls,v2,ACCC,CORPUS CHRISTI,1.146,,1076,0.0385,,published
+ACCC:1120.4:milan:standard,v2,ACCC,MILAN,1.146,,1086,0.0385,,published
+ACCC:1120.4:milan:uls,v2,ACCC,MILAN,1.146,,1086,0.0385,,published
+ACCC:1151:arlington:standard,v2,ACCC,ARLINGTON,1.177,,1106,0.0397,,published
+ACCC:1151:arlington:uls,v2,ACCC,ARLINGTON,1.177,,1106,0.0397,,published
+ACCC:1169.3:rome:standard,v2,ACCC,ROME,1.177,,1117,0.0397,,published
+ACCC:1169.3:rome:uls,v2,ACCC,ROME,1.177,,1117,0.0397,,published
+ACCC:1221.8:cardinal:standard,v2,ACCC,CARDINAL,1.198,,1146,0.0402,,published
+ACCC:1221.8:cardinal:uls,v2,ACCC,CARDINAL,1.198,,1146,0.0402,,published
+ACCC:1241.8:vienna:standard,v2,ACCC,VIENNA,1.198,,1156,0.0402,,published
+ACCC:1241.8:vienna:uls,v2,ACCC,VIENNA,1.198,,1156,0.0402,,published
+ACCC:1300.4:fort-worth:standard,v2,ACCC,FORT WORTH,1.24,,1189,0.0417,,published
+ACCC:1300.4:fort-worth:uls,v2,ACCC,FORT WORTH,1.24,,1189,0.0417,,published
+ACCC:1318.9:budapest:standard,v2,ACCC,BUDAPEST,1.24,,1200,0.0417,,published
+ACCC:1318.9:budapest:uls,v2,ACCC,BUDAPEST,1.24,,1200,0.0417,,published
+ACCC:1349.9:el-paso:standard,v2,ACCC,EL PASO,1.252,,1212,0.0419,,published
+ACCC:1349.9:el-paso:uls,v2,ACCC,EL PASO,1.252,,1212,0.0419,,published
+ACCC:1352.7:mumbai:standard,v2,ACCC,MUMBAI,1.251,,1217,0.0421,,published
+ACCC:1352.7:mumbai:uls,v2,ACCC,MUMBAI,1.251,,1217,0.0421,,published
+ACCC:1363.1:prague:standard,v2,ACCC,PRAGUE,1.251,,1220,0.0418,,published
+ACCC:1363.1:prague:uls,v2,ACCC,PRAGUE,1.251,,1220,0.0418,,published
+ACCC:1428.6:beaumont:standard,v2,ACCC,BEAUMONT,1.294,,1257,0.0434,,published
+ACCC:1428.6:beaumont:uls,v2,ACCC,BEAUMONT,1.294,,1257,0.0434,,published
+ACCC:1428.6:dhaka:standard,v2,ACCC,DHAKA,1.294,,1257,0.0434,,published
+ACCC:1428.6:dhaka:uls,v2,ACCC,DHAKA,1.294,,1257,0.0434,,published
+ACCC:1447:munich:standard,v2,ACCC,MUNICH,1.293,,1266,0.0434,,published
+ACCC:1447:munich:uls,v2,ACCC,MUNICH,1.293,,1266,0.0434,,published
+ACCC:1474.9:san-antonio:standard,v2,ACCC,SAN ANTONIO,1.315,,1302,0.0441,,published
+ACCC:1474.9:san-antonio:uls,v2,ACCC,SAN ANTONIO,1.315,,1302,0.0441,,published
+ACCC:1479.2:warwick:standard,v2,ACCC,WARWICK,1.315,,1287,0.0444,,published
+ACCC:1479.2:warwick:uls,v2,ACCC,WARWICK,1.315,,1287,0.0444,,published
+ACCC:1497.9:london:standard,v2,ACCC,LONDON,1.315,,1295,0.0441,,published
+ACCC:1497.9:london:uls,v2,ACCC,LONDON,1.315,,1295,0.0441,,published
+ACCC:1581.6:bittern:standard,v2,ACCC,BITTERN,1.345,,1331,0.0448,,published
+ACCC:1581.6:bittern:uls,v2,ACCC,BITTERN,1.345,,1331,0.0448,,published
+ACCC:1605.9:paris:standard,v2,ACCC,PARIS,1.345,,1344,0.0448,,published
+ACCC:1605.9:paris:uls,v2,ACCC,PARIS,1.345,,1344,0.0448,,published
+ACCC:1738.5:bordeaux:standard,v2,ACCC,BORDEAUX,1.408,,1416,0.0473,,published
+ACCC:1738.5:bordeaux:uls,v2,ACCC,BORDEAUX,1.408,,1416,0.0473,,published
+ACCC:1794.9:dallas:standard,v2,ACCC,DALLAS,1.452,,1434,0.0485,,published
+ACCC:1794.9:dallas:uls,v2,ACCC,DALLAS,1.452,,1434,0.0485,,published
+ACCC:1864.8:antwerp:standard,v2,ACCC,ANTWERP,1.451,,1471,0.0484,,published
+ACCC:1864.8:antwerp:uls,v2,ACCC,ANTWERP,1.451,,1471,0.0484,,published
+ACCC:1927.4:houston:standard,v2,ACCC,HOUSTON,1.506,,1502,0.0504,,published
+ACCC:1927.4:houston:uls,v2,ACCC,HOUSTON,1.506,,1502,0.0504,,published
+ACCC:1948.9:lapwing:standard,v2,ACCC,LAPWING,1.504,,1502,0.0501,,published
+ACCC:1948.9:lapwing:uls,v2,ACCC,LAPWING,1.504,,1502,0.0501,,published
+ACCC:1986.4:berlin:standard,v2,ACCC,BERLIN,1.504,,1532,0.0503,,published
+ACCC:1986.4:berlin:uls,v2,ACCC,BERLIN,1.504,,1532,0.0503,,published
+ACCC:1999.4:madrid:standard,v2,ACCC,MADRID,1.504,,1535,0.0501,,published
+ACCC:1999.4:madrid:uls,v2,ACCC,MADRID,1.504,,1535,0.0501,,published
+ACCC:2045.1:falcon:standard,v2,ACCC,FALCON,1.545,,1555,0.0516,,published
+ACCC:2045.1:falcon:uls,v2,ACCC,FALCON,1.545,,1555,0.0516,,published
+ACCC:242.2:silvassa:standard,v2,ACCC,SILVASSA,0.565,,423,0.0196,,published
+ACCC:2740.6:bluebird:standard,v2,ACCC,BLUEBIRD,1.762,,1808,0.0585,,published
+ACCC:2740.6:bluebird:uls,v2,ACCC,BLUEBIRD,1.762,,1808,0.0585,,published
+ACCC:2782.1:athens:standard,v2,ACCC,ATHENS,1.762,,1844,0.0585,,published
+ACCC:2782.1:athens:uls,v2,ACCC,ATHENS,1.762,,1844,0.0585,,published
+ACCC:297.2:helsinki:standard,v2,ACCC,HELSINKI,0.616,,479,0.0211,,published
+ACCC:307.3:jaipur:standard,v2,ACCC,JAIPUR,0.65,,494,0.0228,,published
+ACCC:350.1:zadar:standard,v2,ACCC,ZADAR,0.673,,533,0.0233,,published
+ACCC:373.6:rovinj:standard,v2,ACCC,ROVINJ,0.673,,548,0.0229,,published
+ACCC:383.2:oceanside:standard,v2,ACCC,OCEANSIDE,0.68,,558,0.0231,,published
+ACCC:430.5:linnet:standard,v2,ACCC,LINNET,0.72,,602,0.0244,,published
+ACCC:434:copenhagen:standard,v2,ACCC,COPENHAGEN,0.72,,603,0.0244,,published
+ACCC:438.6:oriole:standard,v2,ACCC,ORIOLE,0.741,,612,0.0254,,published
+ACCC:440.3:reykjavik:standard,v2,ACCC,REYKJAVIK,0.741,,612,0.0254,,published
+ACCC:451:monte-carlo:standard,v2,ACCC,MONTE CARLO,0.818,,634,0.0291,,published
+ACCC:451:monte-carlo:uls,v2,ACCC,MONTE CARLO,0.818,,634,0.0291,,published
+ACCC:454:waco:standard,v2,ACCC,WACO,0.77,,628,0.0265,,published
+ACCC:467.1:glasgow:standard,v2,ACCC,GLASGOW,0.769,,636,0.0265,,published
+ACCC:491:gdansk:standard,v2,ACCC,GDANSK,0.756,,649,0.0255,,published
+ACCC:529.8:laredo:standard,v2,ACCC,LAREDO,0.807,,687,0.0274,,published
+ACCC:540:casablanca:standard,v2,ACCC,CASABLANCA,0.807,,692,0.0274,,published
+ACCC:609.5:irving:standard,v2,ACCC,IRVING,0.882,,753,0.0303,,published
+ACCC:609.5:irving:uls,v2,ACCC,IRVING,0.882,,753,0.0303,,published
+ACCC:611.3:hawk:standard,v2,ACCC,HAWK,0.858,,753,0.029,,published
+ACCC:619.3:oslo:standard,v2,ACCC,OSLO,0.882,,758,0.0303,,published
+ACCC:619.3:oslo:uls,v2,ACCC,OSLO,0.882,,758,0.0303,,published
+ACCC:622.7:lisbon:standard,v2,ACCC,LISBON,0.858,,755,0.029,,published
+ACCC:713.5:dove:standard,v2,ACCC,DOVE,0.927,,826,0.0314,,published
+ACCC:725.1:amsterdam:standard,v2,ACCC,AMSTERDAM,0.927,,831,0.0314,,published
+ACCC:756.3:vancouver:standard,v2,ACCC,VANCOUVER,0.984,,863,0.0341,,published
+ACCC:756.3:vancouver:uls,v2,ACCC,VANCOUVER,0.984,,863,0.0341,,published
+ACCC:784.7:amarillo:standard,v2,ACCC,AMARILLO,0.99,,879,0.0339,,published
+ACCC:784.7:amarillo:uls,v2,ACCC,AMARILLO,0.99,,879,0.0339,,published
+ACCC:788.2:cordoba:standard,v2,ACCC,CORDOBA,0.961,,873,0.0324,,published
+ACCC:802.1:leipzig:standard,v2,ACCC,LEIPZIG,0.99,,888,0.0339,,published
+ACCC:802.1:leipzig:uls,v2,ACCC,LEIPZIG,0.99,,888,0.0339,,published
+ACCC:821.4:grosbeak:standard,v2,ACCC,GROSBEAK,0.99,,898,0.0335,,published
+ACCC:831.7:brussels:standard,v2,ACCC,BRUSSELS,0.99,,904,0.0335,,published
+ACCC:895.4:stockholm-3l:standard,v2,ACCC,STOCKHOLM 3L,1.039,,950,0.0352,,published
+ACCC:895.4:stockholm-3l:uls,v2,ACCC,STOCKHOLM 3L,1.039,,950,0.0352,,published
+ACCC:903.9:lubbock:standard,v2,ACCC,LUBBOCK,1.04,,956,0.0352,,published
+ACCC:903.9:lubbock:uls,v2,ACCC,LUBBOCK,1.04,,956,0.0352,,published
+ACCC:914.3:stockholm-2l:standard,v2,ACCC,STOCKHOLM 2L,1.039,,960,0.0352,,published
+ACCC:914.3:stockholm-2l:uls,v2,ACCC,STOCKHOLM 2L,1.039,,960,0.0352,,published

@@ -31,37 +31,26 @@ def test_v1_ampacity_is_not_advertised_as_75c() -> None:
     assert catalog.conductors(ampacity_75c_min_a=1) == []
 
 
-def test_refa_costs_are_available_for_unique_matches() -> None:
+def test_international_accc_variants_are_browsable_and_selectable() -> None:
     catalog = build.open_catalog()
-    record_id = "ACSR:266.8:waxwing:standard:18/1"
-    choice = next(choice for choice in catalog.conductors(family="ACSR")
-                  if choice["record_id"] == record_id)
-    record = catalog.select("conductors", record_id)
-    for data in (choice, record.model_dump()):
-        assert data["conductor_cost_per_kft"] == 609
-        assert data["installation_cost_per_kft"] == 828
-        assert data["accessories_cost_per_kft"] == 263
+    choices = catalog.conductors(family="ACCC")
+    oslo_ids = {row["record_id"] for row in choices if row["codeword"] == "OSLO"}
+    assert oslo_ids == {"ACCC:619.3:oslo:standard", "ACCC:619.3:oslo:uls"}
+    assert {row["record_id"] for row in choices if row["codeword"] == "HELSINKI"} == {
+        "ACCC:297.2:helsinki:standard",
+    }
+    conductor = build.conductor(catalog, record_id="ACCC:619.3:oslo:uls")
+    assert conductor.equipment.rated_strength_lb == pytest.approx(39100)
 
 
-def test_refa_matching_reports_unmatched_and_ambiguous_without_costs() -> None:
-    catalog = build.open_catalog()
-    report = catalog.conductor_cost_matches()
-    assert len(report) == 170
-    assert {row["status"] for row in report} == {"matched", "ambiguous", "unmatched"}
-    assert all(row["record_id"] is None for row in report if row["status"] != "matched")
-    ambiguous = next(row for row in report if row["status"] == "ambiguous")
-    matches = [
-        choice for choice in catalog.conductors(family=ambiguous["family"])
-        if choice["codeword"].casefold() == ambiguous["codeword"].casefold()
-    ]
-    assert matches
-    assert all(choice["conductor_cost_per_kft"] is None for choice in matches)
-
-
-def test_v1_catalog_has_no_refa_cost_data() -> None:
-    catalog = build.open_catalog("data/catalog/v1")
-    assert catalog.conductor_cost_matches() == []
-    assert catalog.conductors(family="ACSR")[0]["conductor_cost_per_kft"] is None
+@pytest.mark.parametrize("catalog_path", ["data/catalog/v1", "data/catalog/v2"])
+def test_conductor_discovery_and_selection_exclude_supplemental_costs(catalog_path: str) -> None:
+    catalog = build.open_catalog(catalog_path)
+    choice = catalog.conductors(family="ACSR")[0]
+    record = catalog.select("conductors", choice["record_id"])
+    cost_fields = {"conductor_cost_per_kft", "installation_cost_per_kft", "accessories_cost_per_kft"}
+    assert cost_fields.isdisjoint(choice)
+    assert cost_fields.isdisjoint(record.model_dump())
 
 
 def test_discovery_bounds_missing_values_and_empty_display() -> None:

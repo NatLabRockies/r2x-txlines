@@ -68,6 +68,18 @@ def test_legacy_accc_pdf_filename_remains_supported(tmp_path: Path, filename: st
     ]
 
 
+def test_international_accc_pdf_retains_published_rows_and_strengths() -> None:
+    rows = extract(RAW / "ctcglobal/ACCC_ctc_international_size_us_units.pdf")
+    assert len(rows) == 41
+    by_name = {row.codeword: row for row in rows}
+    assert by_name["HELSINKI"].size == "297.2"
+    assert by_name["HELSINKI"].numeric("strength_uls_klbf") is None
+    assert by_name["OSLO"].numeric("strength_standard_klbf") == Decimal("33.3")
+    assert by_name["OSLO"].numeric("strength_uls_klbf") == Decimal("39.1")
+    assert by_name["OSLO"].cells["inductive_reactance_ohm_mile"].header.endswith("@ 50 Hz (ohms/mile)")
+    assert {"STOCKHOLM 2L", "STOCKHOLM 3L"} <= set(by_name)
+
+
 def test_redacted_cell_stays_missing_without_shifting_columns(tmp_path: Path) -> None:
     path = tmp_path / "ACSS.pdf"
     with pymupdf.open(SOURCES["acss"][0]) as document:

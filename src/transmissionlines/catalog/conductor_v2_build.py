@@ -29,6 +29,7 @@ PINNED_SOURCES = {
     "data/raw/conductors/southwire/ACSS TW.pdf": "590cf5d520a113cba11fe9b0d480cdc444d9b528cde8cf0e51f15cdf43b6258b",
     "data/raw/conductors/southwire/ACSS Hs285.pdf": "14dbe01443dd5f3051bc4314527765d8b7ac12e31315e7c9a295201e569a8b9b",
     "data/raw/conductors/ctcglobal/ACCC_ctc_us_size_us_units.pdf": "8f31bcbc7c3fc513b6998fba159045157894831a20b5e5ebf13d0556dad482d3",
+    "data/raw/conductors/ctcglobal/ACCC_ctc_international_size_us_units.pdf": "26e59b51deea69ce49ef6d3e5286da00e7e1ac9f27d9fe3515f53b04fbc16362",
 }
 
 
@@ -108,6 +109,7 @@ def build_conductor_catalog(root: str | Path, output: str | Path) -> dict[str, A
         southwire / "ACSR.pdf", southwire / "ACSR_AW.pdf", southwire / "ACSR_TW.pdf",
         southwire / "ACSS.pdf", southwire / "ACSS TW.pdf", southwire / "ACSS Hs285.pdf",
         raw / "ctcglobal/ACCC_ctc_us_size_us_units.pdf",
+        raw / "ctcglobal/ACCC_ctc_international_size_us_units.pdf",
     ]
     source_info = []
     for path in sources:
@@ -128,14 +130,14 @@ def build_conductor_catalog(root: str | Path, output: str | Path) -> dict[str, A
     staged = stage_sources(
         aac=extract(sources[1]), acsr=extract(sources[2]),
         acsr_aw=extract(sources[3]), acss=extract(sources[5]),
-        hs285_tw=hs285_rows, accc=extract(sources[8]),
+        hs285_tw=hs285_rows, accc=[*extract(sources[8]), *extract(sources[9])],
     )
     resolved = resolve_areas(
         staged, acsr_tw=extract(sources[4]), acss_tw=extract(sources[6]),
     )
-    if len(resolved.records) != 641 or any(record.area is None for record in resolved.records):
+    if len(resolved.records) != 709 or any(record.area is None for record in resolved.records):
         raise ValueError("unexpected conductor inventory or missing area")
-    accepted = {"tw_area_rounding_difference": 31, "missing_strength": 8, "incompatible_tw_area": 1}
+    accepted = {"tw_area_rounding_difference": 31, "missing_strength": 22, "incompatible_tw_area": 1}
     if dict(Counter(issue.reason for issue in resolved.issues)) != accepted:
         raise ValueError("unreviewed conductor audit findings")
     projected = []
