@@ -36,6 +36,14 @@ those independently for sag. Runtime AC resistance uses published 75 C, then
 50 C, then 25 C values; only published 75 C ampacity maps to the unqualified
 equipment field. Higher-temperature ratings stay in the catalog.
 
+The bundled v2 snapshot additionally matches supplemental REFA conductor,
+installation, and accessories costs in dollars per kft. Only unique matches
+on family, codeword, and numeric size receive costs. Use
+``catalog.conductor_cost_matches()`` to inspect matched, unmatched, and
+ambiguous rows. The supplied data's cost date is unspecified, and the values
+are not current supplier quotes. See the catalog README for attribution,
+matching details, and an example.
+
 The data path separates one-time catalog generation from runtime reads:
 
 .. mermaid::

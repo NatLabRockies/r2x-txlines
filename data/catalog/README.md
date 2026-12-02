@@ -39,6 +39,39 @@ HS285 TW electrical pages are joined to geometry pages by section, codeword,
 size, and type; their source pages remain distinct in the provenance sidecar.
 Missing measurements remain null rather than inferred.
 
+### Supplemental REFA conductor costs
+
+The bundled v2 snapshot also contains three costs in dollars per kft:
+conductor, installation, and accessories. The source is the user-provided
+`conductors_template.xlsx`, identified as REFA/GridLab data. The
+[REFA website](https://gridintegration.lbl.gov/refa) credits the tool's work
+to Lawrence Berkeley National Laboratory. The source workbook's SHA-256 and
+the extracted cost CSV's SHA-256 are in the v2 manifest. Cost date and currency
+beyond the workbook's `$` symbol are not specified; these values are not
+current supplier quotes.
+
+The workbook's `Type` and `Code` are matched against v2 family, codeword, and
+numeric size, ignoring case and numeric formatting. A cost is attached only
+when both the workbook identity and catalog identity are unique. No technical
+properties are replaced. Ambiguous variants and unmatched rows receive no
+cost, and `catalog.conductor_cost_matches()` reports every workbook row with
+its match status. With the supplied workbook, 35 rows match, 27 are ambiguous,
+and 108 are unmatched. Filtering the conductor list does not change matching.
+
+```python
+from transmissionlines.user_api import build
+
+catalog = build.open_catalog()
+record = catalog.select("conductors", "ACSR:266.8:waxwing:standard:18/1")
+print(record.conductor_cost_per_kft, record.installation_cost_per_kft)
+report = catalog.conductor_cost_matches()
+```
+
+The supplement is optional for other catalog snapshots, including regenerated
+v2 catalogs, and is not included in the PDF catalog builder. A catalog
+declaring the supplement requires its CSV to be present; validation checks its
+checksum.
+
 For runtime use, select a v2 row with `CatalogRepository.select_exact`, then
 validate it with `ConductorV2Record` and pass it to `conductor_from_record`.
 The builder converts `weight_lb_kft` to lbf/kft, `rated_strength_lb` to lbf,

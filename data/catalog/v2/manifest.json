@@ -4,6 +4,12 @@
   "normalization": "PDF source row keys and explicit strength variants; no workbook conductor values",
   "parser_version": "1.28.2",
   "schema_version": "5.0.0",
+  "supplemental_conductor_costs": {
+    "file": "refa_conductor_costs.csv",
+    "sha256": "1d2e05ef3be08a156e75a7d8e8e7b3937078479f2e3b24da6583bb889e203253",
+    "source": "conductors_template.xlsx",
+    "source_sha256": "a058996c0301f65dd1f3044515b39d4091128eb1387a827b1a91aa04b0e63714"
+  },
   "sources": [
     {
       "path": "data/raw/Tower_geometries_DB.xlsx",
