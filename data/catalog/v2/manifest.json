@@ -44,6 +44,626 @@
     {
       "path": "data/raw/conductors/ctcglobal/ACCC_ctc_international_size_us_units.pdf",
       "sha256": "26e59b51deea69ce49ef6d3e5286da00e7e1ac9f27d9fe3515f53b04fbc16362"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1000 KCMIL_Geduhn_AECC_TW_M3_TS_1000.3kcmil_spec_2025_08_25.pdf",
+      "sha256": "c11b23f1c99ac2e23f4eff2a95bc804e9a126b30a57ddef3be698211bca737bd"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1007 KCMIL_Liberty_AECC_TW_M3_TS_1006.5kcmil_spec_2025_08_25.pdf",
+      "sha256": "e20cd69eebcec7af47608905bf203433b376139ba1dabc642ae8e05385884c35"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1014 KCMIL_Grant_AECC_TW_M3_TS_1014.5kcmil_spec_2025_08_25.pdf",
+      "sha256": "8a4f23912c11187182b1577d25041d2d8602e6dcfafe52362adf4482382591a5"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1027 KCMIL_Gould_AECC_TW_M3_TS_1027.2kcmil_spec_2025_08_25.pdf",
+      "sha256": "80c8a74dbbdc97f2d592585312300b61e6c98313ef2afd2d2ff5ee9719c1f1b9"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1037 KCMIL_York_AECC_TW_M3_TS_1036.8kcmil_spec_2025_08_25.pdf",
+      "sha256": "ef8a4dd98a019f1f4ac4b0015963bd36e028c53d9347afff995b6f6422fdf8dd"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1039 KCMIL_Fishers_AECC_TW_M3_TS_1039.3kcmil_spec_2025_08_25.pdf",
+      "sha256": "691dd50daa579371c7dedbddbbcbf72b38e14a4cafbe440f7f399cc6f7eca767"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1051 KCMIL_Sun_AECC_TW_M3_TS_1050.7kcmil_spec_2025_08_25.pdf",
+      "sha256": "16c1eb127ecb59856437758f7c966a2d5fdaf63ad3e6b9cde91701cb3682b865"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1052 KCMIL_Meridian_AECC_TW_M3_TS_1052.4kcmil_spec_2025_08_25.pdf",
+      "sha256": "012c255e31bccf826aef406d50671d90294c40eef4bfc92232d64db1f5511ff3"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1067 KCMIL_Echo_AECC_TW_M3_TS_1067.2kcmil_spec_2025_08_25.pdf",
+      "sha256": "86c74e8c851ecf949928de53db32e84404174025818b294df5909a2e38c2edb1"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1075 KCMIL_Royce_AECC_TW_M3_TS_1075.1kcmil_spec_2025_08_25.pdf",
+      "sha256": "02c3c144c7c29ae08b1dd24343559536148ad4b3b96bc4f3774a13563a8484e2"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1078 KCMIL_Apo_AECC_TW_M3_TS_1078.3kcmil_spec_2025_08_25.pdf",
+      "sha256": "22e0751e95d8c198425551f24b6b2304025dc70784b50eef1c74d4aab4c5eff4"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1081 KCMIL_McHenrys_AECC_TW_M3_TS_1081.4kcmil_spec_2025_08_25.pdf",
+      "sha256": "ecfbcff82e3360ac161269e6e99f4fb6f7a687761ab47fc1301ecd586b829692"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1090 KCMIL_Zenobia_AECC_TW_M3_TS_1089.7kcmil_spec_2025_08_25.pdf",
+      "sha256": "9966ec26d121b8b9bca802ea6b4953ba4768d2b8269c527efe871334b1d87919"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1094 KCMIL_Pennell_AECC_TW_M3_TS_1094.1kcmil_spec_2025_08_25.pdf",
+      "sha256": "272316d488f353f8ddeaca62addeb07207b4e1735d6d397a1a6c000593e37bdc"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1099 KCMIL_Jackson_AECC_TW_M3_TS_1098.6kcmil_spec_2025_08_25.pdf",
+      "sha256": "361f1335a9e051fbfbdad7fb5b21092594032a54756da6ebf52e60d394fbd9d0"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1100 KCMIL_Combin_AECC_TW_M3_TS_1100.4kcmil_spec_2025_08_25.pdf",
+      "sha256": "fd104231f54c22d2a6874fb8b0117e8ba6c099f42ed6c9c44a96292df915e7fa"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1106 KCMIL_McCurdy_AECC_TW_M3_TS_1106.2kcmil_spec_2025_08_25.pdf",
+      "sha256": "e492458fa492550b74c9ed6c393c8d39c694ead5a6da0399240899a7515f8be2"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1110 KCMIL_Amulet_AECC_TW_M3_TS_1110.5kcmil_spec_2026-03-06.pdf",
+      "sha256": "6a4240d292ff8742396aa9856bd0400314d3d489a41f582a2d6aa43e873b3c80"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1119 KCMIL_Kinnerly_AECC_TW_M3_TS_1119.3kcmil_spec_2025_08_25.pdf",
+      "sha256": "ccf8e06257851be03e6832b88e9f13e8b9db7553bd271f23207c2d3c3033d6a3"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1160 KCMIL_Nebo_AECC_TW_M3_TS_1159.8kcmil_spec_2025_08_25.pdf",
+      "sha256": "80cfecc1482b6e239fb8984243f686bfcd83bd42fe179f70a7e7d2254764fe1c"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1171 KCMIL_OakBrook_AECC_TW_M3_TS_1171.2kcmil_spec_2025_08_25.pdf",
+      "sha256": "c7ccceda2e73fef0afef8d6f9df0e10df450a068175c518567b0cc1cc9384989"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1182 KCMIL_Cloudveil_AECC_TW_M3_TS_1181.9kcmil_spec_2025_08_25.pdf",
+      "sha256": "66cc9d0a495f7333b71a99fdb5a1ca9fb1e889cf174de154e7e2607b36ea9ef7"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1192 KCMIL_Hyndman_AECC_TW_M3_TS_1191.9kcmil_spec_2025_08_25.pdf",
+      "sha256": "6ea2bb8bfca462c7624bb15e47c7b77cc460b76e3ee5e172fb862d63d28417ba"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1193 KCMIL_Hunter_AECC_TW_M3_TS_1193.4kcmil_spec_2025_08_25.pdf",
+      "sha256": "2a4598bf59354ad4fb3de14c1657079833c6ed3fd5897fb22782db2c8bd9e029"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/120 KCMIL_GreatBlue_ AECC_M1_TS_119.7kcmil_spec_2026_03_06.pdf",
+      "sha256": "467dd5dd1513a95e2e5eb0c9119396e5804760e620aeec687dfc9646c350dcea"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1220 KCMIL_Bear_AECC_TW_M3_TS_1220.2kcmil_spec_2025_08_25.pdf",
+      "sha256": "b7764f0b2e7fdfa524caa4f36ae362c900cc27b5b61eb76f8eded687fa5e2137"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1232 KCMIL_BeaverCreek_AECC_TW_M3_TS_1232.3kcmil_spec_2025_10_21.pdf",
+      "sha256": "453c9e5a18ac92f608974ac9146182dd00adf61ccad35e3d0029140828ba9e90"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1244 KCMIL_Sox_AECC_TW_M3_TS_1243.7kcmil_spec_2025_08_25.pdf",
+      "sha256": "378fcba54a9a0373cf4c91f4ca49afed4942976f2854b82d8cc9267516520f0f"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1258 KCMIL_Walter_AECC_TW_M3_TS_1258.2kcmil_spec_2025_08_25.pdf",
+      "sha256": "0a8e51ac31c677b2a62851ee8437b51699c16db30ae28ec320204d38c23b2bd6"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1274 KCMIL_Whitney_AECC_TW_M3_TS_1273.7kcmil_spec_2025_08_25.pdf",
+      "sha256": "2d8cb8e78d7d2f4fdbd948349f15c985dc08710291a3b1b3b9ccdff037e921b0"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1289 KCMIL_Bona_AECC_TW_M3_TS_1288.6kcmil_spec_2025_08_25.pdf",
+      "sha256": "717a756167f1a374792b1e2c5950518bada35a406997d603c1a09cf31f0aff6f"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1303 KCMIL_Breckenridge_AECC_TW_M3_TS_1303.1kcmil_spec_2025_08_25.pdf",
+      "sha256": "1595fdcd18a52a1dc83c1bc7e7e4e3c141793e042990833a64e1f2b316a13504"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1316 KCMIL_Saddle_AECC_TW_M3_TS_1315.8kcmil_spec_2025_08_25.pdf",
+      "sha256": "919d8fccf8d2e1c88464b0bda7d835f7a4784e6a4a1eea816f9423e165f360ef"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1360 KCMIL_KeyStone_AECC_TW_M3_TS_1359.6kcmil_spec_2025_08_25.pdf",
+      "sha256": "a66bcd18e282664da3ecbdc665fff00b6b405612fd597e210f97685c2d4ebb70"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1372 KCMIL_Copper_AECC_TW_M3_TS_1371.7kcmil_spec_2025_08_25.pdf",
+      "sha256": "e6c992dac658e1332669a0554fab95e55dc586c9f7913c87d05a8b3bc5225534"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1383 KCMIL_Cyclone_AECC_TW_M3_TS_1383.1kcmil_spec_2025_08_25.pdf",
+      "sha256": "61989fc7f4c6939ff3fb71c33f87f79392bfa5e67d514af87c711cecaebacda8"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1413 KCMIL_Camelback_AECC_TW_M3_TS_1413.4kcmil_spec_2025_08_25.pdf",
+      "sha256": "9ede83764fcc4cf977840e3d8307071c8cdaafb94ea9b1fff302573fb35cd73c"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1428 KCMIL_BlackStar_AECC_TW_M3_TS_1427.5kcmil_spec_2025_08_25.pdf",
+      "sha256": "4dbaa7869320879cca8b62356aaf4c39b8aee1a6d806bb915567cd755f1d294b"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1440 KCMIL_Bigelow_AECC_TW_M3_TS_1440.3kcmil_spec_2025_08_25.pdf",
+      "sha256": "be29d70c89b44baaa168eb3175ce9728d60075ee3774493dfadfc677554b20e1"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1452 KCMIL_Elysium_AECC_TW_M3_TS_1452.4kcmil_spec_2026-03-06.pdf",
+      "sha256": "903edfcdb49b5d178c5187c4ac985c54e8845731ee24b0096ec661134f5de989"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1464 KCMIL_Harvard_AECC_TW_M3_TS_1463.7kcmil_spec_2025_08_25.pdf",
+      "sha256": "3fe3205acb97e4bb8a25a806db60a38543807c3de4859286e0509c24cf719064"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1480 KCMIL_BearDown_AECC_TW_M3_TS_1479.9kcmil_spec_2025_08_25.pdf",
+      "sha256": "fa675950fb047bb2945d401b7a91bb190f520c3704aa1bab788c0be27c292969"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1494 KCMIL_Basin_AECC_TW_M3_TS_1493.6kcmil_spec_2025_08_25.pdf",
+      "sha256": "47eae616fbbea38ac340ceb63ba416459debbc535e418143d6a93e0bd62cda94"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1494 KCMIL_BlancaPeak_AECC_TW_M3_TS_1494.2kcmil_spec_2025_08_25.pdf",
+      "sha256": "6a523dac5efc8118edafee5475586a322e26207e1ec4f6d9bd53307c4a4d5388"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1555 KCMIL_Turret_AECC_TW_M3_TS_1555.1kcmil_spec_2025_08_25.pdf",
+      "sha256": "48e70e6680f52bd4146df467a6495654cfa7c6ab9919a9275b8616e6bea2c51f"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1568 KCMIL_Kennedy_AECC_TW_M3_TS_1567.9kcmil_spec_2025_08_25.pdf",
+      "sha256": "095cf08625f5c469e4cebb2a256957427fd10cc3d3a38f61b25a85d096fdad3d"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1580 KCMIL_Pyramid_AECC_TW_M3_TS_1579.9kcmil_spec_2025_08_25.pdf",
+      "sha256": "c15fedebc96f20f576f16b8714c79ea7ea8e04a81fb0a4a6b4b4ec9d0e3b9701"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1591 KCMIL_Langley_AECC_TW_M3_TS_1591.3kcmil_spec_2025_08_25.pdf",
+      "sha256": "4935f30e123d6fb6ede229ef3d2ca5b4a02ba97a04d6456da8f98adf256c4fa7"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1602 KCMIL_Tyndall_AECC_TW_M3_TS_1602kcmil_spec_2025_08_25.pdf",
+      "sha256": "460bd1423b9116b375daf59ec5eb2783d0ce1f18326d5c84c840a565665912d6"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1604 KCMIL_Loon_AECC_TW_M3_TS_1604.4kcmil_spec_2025_08_25.pdf",
+      "sha256": "cc08ddb1d0bc5d33fd710633d4e9abf92ece7d4f4e20cd9f91c6d7fe049a58cb"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1608 KCMIL_Bersfort_AECC_TW_M3_TS_1608.3kcmil_spec_2026-03-06.pdf",
+      "sha256": "32546d34b88fd90f421aa42f16fe0e7298d3583a331df67419edfbd2ac57a749"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1620 KCMIL_Turtle_AECC_TW_M3_TS_1620kcmil_spec_2025_08_25.pdf",
+      "sha256": "8ec328e891bb3159692257a366952be88ed82b606f2ee9ea192474389d121581"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1635 KCMIL_Peak_AECC_TW_M3_TS_1634.8kcmil_spec_2025_08_25.pdf",
+      "sha256": "09ab6cb42e43aee310d443034868726986d450a0b50f42dd94e931bff740b542"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1649 KCMIL_SaintElias_AECC_TW_M3_TS_1649kcmil_spec_2025_08_25.pdf",
+      "sha256": "3a64e2b005fd2876efd88482bf34f77ebe8cec54e09bbb16de9f1533124bc9f3"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1659 KCMIL_Bryce_AECC_TW_M3_TS_1659.2kcmil_spec_2025_08_25.pdf",
+      "sha256": "3be6e8d5aec6870f869ff482a269174406d069714e30434273e9ae88c08626a4"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1662 KCMIL_Lucania_AECC_TW_M3_TS_1661.7kcmil_spec_2025_08_25.pdf",
+      "sha256": "984ce06cf37d631ff4b0522b1dcac3c3d18fbaa64188e5837e817e2c7052f45a"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1672 KCMIL_Palisade_AECC_TW_M3_TS_1672kcmil_spec_2025_08_25.pdf",
+      "sha256": "e5fb51db1b0b3252c67c8ebbfbbb1e4ad0afba6d0ca15b678dfcb19528d429b2"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1684 KCMIL_Vail_AECC_TW_M3_TS_1684.1kcmil_spec_2026-03-06.pdf",
+      "sha256": "e704afdd1fdc6789857b3c33fd4424ce1b0e2f86892589b437edace158126bae"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1687 KCMIL_Bierstadt_AECC_TW_M3_TS_1687.4kcmil_spec_2025_08_25.pdf",
+      "sha256": "e2d4d5637683041f2c36edd8072d3ca2c2ccce74355372af579a4b8a828f3cb0"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1695 KCMIL_WildPeak_AECC_TW_M3_TS_1695.4kcmil_spec_2025_08_25.pdf",
+      "sha256": "eeaa7d4e8da2a2f7a313577bfd28d4e81a4461cb7a5a4e0f0f0293babc582eec"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1706 KCMIL_BlackElk_AECC_TW_M3_TS_1706.2kcmil_spec_2025_08_25.pdf",
+      "sha256": "179ceb68613390f783542d713a8a95a7fb13014efa83447bd9b73463a109c3ae"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1722 KCMIL_Sunlight_AECC_TW_M3_TS_1722kcmil_spec_2025_08_25.pdf",
+      "sha256": "75e80d7ab0e89f9bd09a5dd140c9c468539e2967e8c9fbc5d569591909ee68cf"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1738 KCMIL_Andes_AECC_TW_M3_TS_1737.5kcmil_spec_2025_08_25.pdf",
+      "sha256": "6371ff6779d40ed721de422adebc693cccef442737044175c0cfbf45d6303416"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1752 KCMIL_Handies_AECC_TW_M3_TS_1752.4kcmil_spec_2025_08_25.pdf",
+      "sha256": "cb96ec2ba738df2fe0b09bf6cb31ced335ef528dfbe820f7586912e5e9d4771e"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1767 KCMIL_Jewel_AECC_TW_M3_TS_1766.5kcmil_spec_2025_08_25.pdf",
+      "sha256": "4b8576a94498e5b177fe5fc85dbcd89cacdd0ff54858aa9201d65bc3c4435bd2"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1779 KCMIL_Onyx_AECC_TW_M3_TS_1779.2kcmil_spec_2026-03-05.pdf",
+      "sha256": "1437e57d41bc0992ea905cb9eae99aa12686336cdc3a2f5d68897833cf652b08"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1932 KCMIL_Oxford_AECC_TW_M3_TS_1931.9kcmil_spec_2025_10_20.pdf",
+      "sha256": "43f3c0e70821067baa970529744e519068219f0e5a00a35d65ccb936843b1d20"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1947 KCMIL_Shasta_AECC_TW_M3_TS_1947.4kcmil_spec_2025_08_25.pdf",
+      "sha256": "5a2d7f2604f729787804a33a17e38590a7a33c471169a891002e6507c84c97f9"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1962 KMCIL_TaumSauk_AECC_TW_M3_TS_1962.3kcmil_spec_2025_10_20.pdf",
+      "sha256": "d9dce5ce74f7693c9d46f2effcf61fcb2577a4b39131afed7666266b8ff2f261"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1976 KCMIL_Livermore_AECC_TW_M3_TS_1976.4kcmil_spec_2025_08_25.pdf",
+      "sha256": "5da5925ab96bc685c6b5cbe7b1978ed9e1aaa62fcde3a3a5009c1d26d4b78420"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/1978 KCMIL_TempeButte_AECC_TW_M3_TS_1978.3kcmil_spec_2026-03-05.pdf",
+      "sha256": "867689fa3e0e0311aae2e6c0b836044a6946aa18900af97f6760e65b6fc461f9"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/2048 KCMIL_Evans_AECC_TW_M3_TS_2048.1kcmil_spec_2025_08_25.pdf",
+      "sha256": "92d3cee43b63f1b274fcfc0baca160640fcb3c6693b2724eb405270f8c9c290f"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/2064 KCMIL_Grays_AECC_TW_M3_TS_2063.7kcmil_spec_2025_08_25.pdf",
+      "sha256": "2a09344082d624909bebc0c306af7ea74cd50517f0c73918829b0ac6e0dbb119"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/2079 KCMIL_BlackHawk_AECC_TW_M3_TS_2078.5kcmil_spec_2025_08_25.pdf",
+      "sha256": "b2804d6b742bf632a8bbf33343d5c54f5ddeab60c53da052ee23469d70c2b66e"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/2093 KCMIL_Williamson_AECC_TW_M3_TS_2092.6kcmil_spec_2025_08_25.pdf",
+      "sha256": "4b6e029c2c4fa3b9ac2349eee14abafc7bfffeaeb22b4aaefd89efb1f4e2f0f8"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/2105 KCMIL_Crestone_AECC_TW_M3_TS_2105.4kcmil_spec_2025_08_25.pdf",
+      "sha256": "df6cf6a46041f1e3b7fc2d200b041e61980652bdc881678bc8b12bea5f971915"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/214 KCMIL_Royal_AECC_TW_M3_TS_213.8kcmil_spec_2025_08_25.pdf",
+      "sha256": "9a747242857e26cd0a75dca56fa8ab3e952819df6e1713e912af6843fbc44548"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/2215 KCMIL_Bull_AECC_TW_M3_TS_2214.9kcmil_spec_2026-03-06.pdf",
+      "sha256": "b342a1e0f60e77457b2bfcabfc5614eee0eb79c77bd8e8ea7a04a26166d95c95"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/2230 KCMIL_Bespin_AECC_TW_M3_TS_2230.5kcmil_spec_2025_08_25.pdf",
+      "sha256": "07cc57998522a36ba583e759eff0bab7cedb373a11f968f9675496f75fa34a5c"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/2245 KCMIL_Belukha_AECC_TW_M3_TS_2245.3kcmil_spec_2025_08_25.pdf",
+      "sha256": "e467bbf70012d85d5af59c88514ac9cb7d39f2cac69bc32a1e9818b061b21972"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/2259 KCMIL_Titan_AECC_TW_M3_TS_2259.5kcmil_spec_2025_08_25.pdf",
+      "sha256": "e075eedf5740dace6bea6b2f0ef8e142691fc253e3916600262bce4904c057bc"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/2272 KCMIL_Roger_AECC_TW_M3_TS_2272.2kcmil_spec_2025_08_25.pdf",
+      "sha256": "bc78d1552404544bb3dcce3ce5aa95dd2d5e48b8be6cd5dbdb6b059ba341becf"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/2516 KCMIL_Scafell_AECC_TW_M3_TS_2515.9kcmil_spec_2025_08_25.pdf",
+      "sha256": "62574219faf0f7b58593b43bc8c4659255f9ec935a0f6d9796d0f824f336e9d7"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/258 KCMIL_Wright_AECC_TW_M3_TS_258.1kcmil_spec_2025_08_25.pdf",
+      "sha256": "3653b824d617d0965a3e4f250f8201bfcc6dbd89d476fad8afdbee9128bfc518"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/2610 KCMIL_Killdeer_AECC_TW_M3_TS_2609.9kcmil_spec_2025_08_25.pdf",
+      "sha256": "1a8fbca3392cff4f32c34fb1901c0fdb64409e6a4fbdb89bb12e8c47ceae54c4"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/265 KCMIL_Baden_AECC_TW_M3_TS_264.7kcmil_spec_2026-03-06.pdf",
+      "sha256": "c39c63ce1ebfce99ce20b7caa4d8160169b81c63e2aba0760c3933a0d8b695cf"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/2715 KCMIL_Sanford_AECC_TW_M3_TS_2715.5kcmil_spec_2025_08_25.pdf",
+      "sha256": "52ccab48ef7681dbec035480300371e20e2597cbfd479eabdeb6e5d7d1e51dc7"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/2731 KCMIL_Pico_AECC_TW_M3_TS_2731kcmil_spec_2025_08_25.pdf",
+      "sha256": "8b3f101dc2b1a5a48e990c0e00b5e1a4c70311299828dfd10444f449311e1b44"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/2746 KCMIL_Blackburn_AECC_TW_M3_TS_2745.9kcmil_spec_2025_08_25.pdf",
+      "sha256": "c484de6b8485ca0017094050a0018784b7fde50503b57a621ae4eba005a2b0a4"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/2760 KCMIL_Mammoth_AECC_TW_M3_TS_2760kcmil_spec_2025_08_25.pdf",
+      "sha256": "6338947324be5523865796fed48574d077052fe2cc3aa8643850a2ea6f0c18ed"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/2773 KCMIL_Wood_AECC_TW_M3_TS_2772.7kcmil_spec_2025_08_25.pdf",
+      "sha256": "7314f2759f61a9e087c2a6a753a969cee4308bb6f54167affd6271825a8a5f95"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/2859 KCMIL_Sawtooth_AECC_TW_M3_TS_2859.3kcmil_spec_2026_03_06.pdf",
+      "sha256": "6dc55993eccc2a8f53e094d7a949d1668af93ab5112fe1e8b4665d3a16015d9d"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/3099 KCMIL_Arvon_AECC_TW_M3_TS_3098.9kcmil_spec_2026-03-06.pdf",
+      "sha256": "283341c991e18d011ab42d73a77accf86cefd6fdc163fde92352bf7d0d8c7e18"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/360 KCMIL_Bonhomme_AECC_TW_M3_TS_360.4kcmil_spec_2025_08_25.pdf",
+      "sha256": "48b68448bb4171c4aeff903288ec56317a491f07d0451343ec1acb980023f79d"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/369 KCMIL_Palomar_AECC_TW_M3_TS_369.1kcmil_spec_2025_08_25.pdf",
+      "sha256": "2f51326cae3f96780274b274b7a873fc4c9644fb3412a8ad26d20ee71451a574"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/377 KCMIL_SantaAna_AECC_TW_M3_TS_377.1kcmil_spec_2025_08_25.pdf",
+      "sha256": "bd2ebc5bfccd01f6328a3fb6d4f75ce0053511309cbb69c405fee983e7246797"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/383 KCMIL_Burnt_AECC_TW_M3_TS_382.5kcmil_spec_2025_08_25.pdf",
+      "sha256": "091d2b5db608b1552b291566007cf00e7c08da62ae2ce6a26c4bd3dde97ac4ea"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/385 KCMIL_GoatRock_AECC_TW_M3_TS_384.5kcmil_spec_2025_08_25.pdf",
+      "sha256": "e2e2f65aa2397e375563068cc4103687e8e11c0a9b9a742e5a66299b77a0dd00"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/421 KCMIL_Hubbard_AECC_TW_M3_TS_421.3kcmil_spec_2025_08_25.pdf",
+      "sha256": "501d7fea4c2728834f6b1127cc6150bbb27758e35d78e8297504444061e85c8d"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/430 KCMIL_Bush_AECC_TW_M3_TS_430.3kcmil_spec_2025_08_25.pdf",
+      "sha256": "9481d82fd04b9dcde46f1974ea94e5835f267716e9e29dbe853ca326019c5cc3"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/430 KCMIL_McLoughlin_AECC_TW_M3_TS_430kcmil_spec_2026-03-05.pdf",
+      "sha256": "5ff1551ffacfe5f9214f80e36048684735b5a6c6fb20db8d6880293a0f180ec0"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/438 KCMIL_Forelien_AECC_TW_M3_TS_438kcmil_spec_2025_08_25.pdf",
+      "sha256": "8679aff340a42c205fd2b21e03664f69c2e9784edd299a3e53e80a47002e2a57"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/440 KCMIL_Crystal_AECC_TW_M3_TS_440.4kcmil_spec_2026-03-06.pdf",
+      "sha256": "8402b1dd9642dcdd56b54115bf96d1b5dde61a2dc4d1f0942a7987026557b14e"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/450 KCMIL_Phelps_AECC_TW_M3_TS_449.8kcmil_spec_2025_08_25.pdf",
+      "sha256": "e6271ddc08447a2f3384d701451bc7e7a5c488f26b94b3c08a90d2dcff9e4fd8"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/459 KCMIL_Marcy_AECC_TW_M3_TS_458.5kcmil_spec_2025_08_25.pdf",
+      "sha256": "1f622bf24839bd195211b71edd0ef698c1d55f514e6fe896578d795ca2636830"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/500 KCMIL_Allen_AECC_TW_M3_TS_499.9kcmil_spec_2025_08_25.pdf",
+      "sha256": "73641693a9aa581d4e97b9757c3d8837387dfef22db0e0c572a662063939cdbd"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/509 KCMIL_Flattop_AECC_TW_M3_TS_509.3kcmil_spec_2025_08_25.pdf",
+      "sha256": "635aaba58dbd7d18d8bc456cc503e3e6d78d6ccc02bf5d2fc4f62299b587d787"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/518 KCMIL_Marshall_AECC_TW_M3_TS_518kcmil_spec_2025_08_25.pdf",
+      "sha256": "f6ebc8a9fb984c95bcd9c2b996e26c14a060797225dd79d80240d5930b8df38d"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/536 KCMIL_Dixie_AECC_TW_M3_TS_535.9kcmil_spec_2025_08_25.pdf",
+      "sha256": "8449ac2630eb58c84bc299c268638fd4c7034a5319f99b11d835aa4dbc649665"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/545 KCMIL_Aliolas_AECC_TW_M3_TS_544.7kcmil_spec_2025_08_25.pdf",
+      "sha256": "0bb221b139830204f652e21733f708bbdad2bdeb6313accd77fab559c9d2ba08"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/555 KCMIL_Battleship_AECC_TW_M3_TS_555.4kcmil_spec_2025_08_25.pdf",
+      "sha256": "6b07a2f5b4ee8615324c142c397f80589f257e6b7a0598acb0e4ef0af7015e5e"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/555 KCMIL_Moreno_AECC_TW_M3_TS_555.4kcmil_spec_2025_08_25.pdf",
+      "sha256": "f284e7bb19ec3987db352495bdd907c0bbf88e862cae956e51a22bdbda1100a6"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/564 KCMIL_Juniper_AECC_TW_M3_TS_564.1kcmil_spec_2025_08_25.pdf",
+      "sha256": "b211bca99cc7ed895b201a9156de9a77b10d9514802d5436ca5c2ee8a2c73923"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/565 KCMIL_Boyne_AECC_TW_M3_TS_565.4kcmil_spec_2025_08_25.pdf",
+      "sha256": "8ef1798073bc70aa32ed7fcd17805d39e163938e5bc89e3a66171c92d1e0beaf"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/572 KCMIL_Superstition_AECC_TW_M3_TS_572.1kcmil_spec_2025_08_25.pdf",
+      "sha256": "d9f7de1783cdff5dd36a1f18965c269926c8126ed44e3384d827fd6842c4d9f2"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/575 KCMIL_McKinley_AECC_TW_M3_TS_574.8kcmil_spec_2025_08_25.pdf",
+      "sha256": "1e59c8482601134c85b35a8ae1ff9565d0fade468db0f9494c854ca055d6c887"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/584 KCMIL_Piestewa_AECC_TW_M3_TS_583.6kcmil_spec_2025_08_25.pdf",
+      "sha256": "ff7f484143f11f14dae57498bdba7e26ad28a8f1a69dac70486af7ad6ccbbdc5"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/585 KCMIL_Fairweather_AECC_TW_M3_TS_585.3kcmil_spec_2025_08_25.pdf",
+      "sha256": "556c6e609eaa2ed96af40631175ded79a71107e23003be3a3491da7ffce71304"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/594 KCMIL_Spruce_AECC_TW_M3_TS_593.6kcmil_spec_2025_08_25.pdf",
+      "sha256": "65cc55997f2da4016e3a5d7cc0c76a2a27cb4744f5ddf8d83a83f799b6419bc8"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/595 KCMIL_Fletcher_AECC_TW_M3_TS_595.4kcmil_spec_2025_08_25.pdf",
+      "sha256": "5b83595e47fbce3305af76989e94b759408484ff56283a17fdb8e0cf57e3afae"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/604 KCMIL_AinAnoub_AECC_TW_M3_TS_604.3kcmil_spec_2025_08_25.pdf",
+      "sha256": "3532db94ca119d15f7a49d4e69058c6a175fe3c09a4f7ec9cf902a18ecaf7c28"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/605 KCMIL_Ellison_AECC_TW_M3_TS_604.8kcmil_spec_2025_08_25.pdf",
+      "sha256": "132c932d8cbad954b6c313e7745ea610ae5fc79b490b011dbc15c6840dfc1be0"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/614 KCMIL_Skylight_AECC_TW_M3_TS_614.4kcmil_spec_2025_08_25.pdf",
+      "sha256": "82fcb43b7086bc73e65b861417c27740e731090737d5cba611ecc86ddeb3a613"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/624 KCMIL_Darwin_AECC_TW_M3_TS_623.8kcmil_spec_2025_08_25.pdf",
+      "sha256": "b912be6d84dfba0bcd4b7624387baafb706621fc1d4ae08071818a079df9f477"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/632 KCMIL_Algonquin_AECC_TW_M3_TS_632.5kcmil_spec_2025_08_25.pdf",
+      "sha256": "44f598afd4a05dabdd9a7047adc923affdf9dd8af0b569788fcad9fb485c496b"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/697 KCMIL_Elmhurst_AECC_TW_M3_TS_696.7kcmil_spec_2025_08_25.pdf",
+      "sha256": "625b3b01ad1412a9132c4671dab016af2f38f7d6a0ddd5075e7b7e8690ee26f0"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/708 KCMIL_Trident_AECC_TW_M3_TS_708.1kcmil_spec_2025_08_25.pdf",
+      "sha256": "2cd36bce3480899178f1a2df2c85ce83a77adda7619fdd74220c0b363a95ee09"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/719 KCMIL_Washington_AECC_TW_M3_TS_718.9kcmil_spec_2025_08_25.pdf",
+      "sha256": "1472cfaa2807a3461b7e91894784e180581b48f20affe72ef4dbae6227a81fcd"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/729 KCMIL_Jefferson_AECC_TW_M3_TS_728.9kcmil_spec_2026-03-05.pdf",
+      "sha256": "b991b18fc3664df38a28d6845d5cabd81298e7ed3eabedb5476de6b7e646c136"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/738 KCMIL_Martin_AECC_TW_M3_TS_738.3kcmil_spec_2025_08_25.pdf",
+      "sha256": "10c7d79343a93a972277e6d2860ba108fed1ffca6fd83975208f524fd787b59b"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/785 KCMIL_Baldy_AECC_TW_M3_TS_785.3kcmil_spec_2025_08_25.pdf",
+      "sha256": "5ff9fb306d7115588281a94e4fca3bf24d2b0c05bc89f9a73639a1aff7af012b"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/797 KCMIL_PolarBear_AECC_TW_M3_TS_797kcmil_spec_2025_08_25.pdf",
+      "sha256": "6f9334e99e8706e5a67f765d7022d775e1ccda0c1f90d9f10cf55ec1f7f39f3d"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/797 KCMIL_Rainier_AECC_TW_M3_TS_796.7kcmil_spec_2025_08_25.pdf",
+      "sha256": "80d75b5a9b81f8e826a6de8cd52e22d77ca2e4cc72723d09a469374c980076bc"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/800 KCMIL_Beartooth_AECC_TW_M3_TS_800kcmil_spec_2025_08_25.pdf",
+      "sha256": "f52658903c3061f1434f727444afaf6b3fbfaf1704ac3575345a0213725b4eba"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/807 KCMIL_Rincon_AECC_TW_M3_TS_807.4kcmil_spec_2025_08_25.pdf",
+      "sha256": "b7403d2e289a54b64e0b7686b0c3b88b704849e9c9aa0693f37b9bb644568672"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/809 KCMIL_Conte_AECC_TW_M3_TS_809kcmil_spec_2025_08_25.pdf",
+      "sha256": "63fd6fbc4703e0dcdc2cb346c002871eb3ac7289e91385356ef00e5d82a81a6d"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/817 KCMIL_Adams_AECC_TW_M3_TS_817.5kcmil_spec_2025_08_25.pdf",
+      "sha256": "ec8103598f84a0208662a52f5747059bda4f0744f492f0f53dd918078b5659ae"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/820 KCMIL_LaPlata_AECC_TW_M3_TS_820.4kcmil_spec_2025_08_25.pdf",
+      "sha256": "6678c6e0de52644f05822278068b6281ec46238af07e3f532402638398fb79af"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/827 KCMIL_Massive_AECC_TW_M3_TS_826.8kcmil_spec_2025_08_25.pdf",
+      "sha256": "e766ce79103aa2c5c1cf60c9a4b7eb0fe6230af55a2fe9a32895ae86e876afbd"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/831 KCMIL_Piveto_AECC_TW_M3_TS_831.2kcmil_spec_2025_08_25.pdf",
+      "sha256": "913789bbad3a8f6d6b9202fef476c783a16304431474def13d41e50aaf869ede"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/841 KCMIL_Montalto_AECC_TW_M3_TS_841.2kcmil_spec_2025_08_25.pdf",
+      "sha256": "88f16e87e2fd4c85ec141e76d01fbeb65c5d0a40f1c9124961e3628a732ab804"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/842 KCMIL_GannettPeak_AECC_TW_M3_TS_841.7kcmil_spec_2025_08_25.pdf",
+      "sha256": "6a2adfecc078284aa8107c9b8db0f88dd2968e0961077066c31ee0217958599f"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/854 KCMIL_Baalbek_AECC_TW_M3_TS_853.8kcmil_spec_2025_08_25.pdf",
+      "sha256": "081364b06c3033f244f6733273c4471032fc9478ca066e9c58077febf7e6bfa6"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/865 KCMIL_Foraker_AECC_TW_M3_TS_865.2kcmil_spec_2025_08_25.pdf",
+      "sha256": "bfa5d6c0ac36ee6f6d6620bea4d7bc13ce705c05a24a948292a77e553ccfd4a0"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/876 KCMIL_Carlton_AECC_TW_M3_TS_875.9kcmil_spec_2025_08_25.pdf",
+      "sha256": "8c63e4edf704904798bd088c98260ebbce31f416154117f352dd2287ab6de5eb"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/886 KCMIL_Hood_AECC_TW_M3_TS_886kcmil_spec_2025_08_25.pdf",
+      "sha256": "df2a3eab1e55ecf7172a1cb3a31be892391d934b73573cf5c8180d2391b1dcb8"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/915 KCMIL_Siyeh_AECC_TW_M3_TS_914.9kcmil_spec_2026_03_06.pdf",
+      "sha256": "81204e28300aade48e84e030363804a0197732699b70c93dfbfc9b142a0d4f86"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/960 KCMIL_Bennett_AECC_TW_M3_TS_959.8kcmil_spec_2025_08_25.pdf",
+      "sha256": "a778d9ad32faaf3581b73ac3927270d7e2061d128ce8035a1e052c97a719cc8b"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/968 KCMIL_Cub_AECC_TW_M3_TS_967.6kcmil_spec_2025_08_25.pdf",
+      "sha256": "09e35ba9beebd53c330becaae427e7d8a593701706acd557c33219c370eeb9d0"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/979 KCMIL_Fernow_AECC_TW_M3_TS_979.1kcmil_spec_2025_08_25.pdf",
+      "sha256": "c728322e792aba948449283912e51197c92e4e68f4a37b4fecb05dfe0d97d7c8"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/981 KCMIL_CrestedButte_AECC_TW_M3_TS_980.6kcmil_spec_2025_08_25.pdf",
+      "sha256": "5d0cd3c35ebf66ffafdc26007bff9abefd73fb5d800775d284b074cf604b93e8"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/982 KCMIL_Denali_AECC_TW_M3_TS_981.7kcmil_spec_2025_08_26.pdf",
+      "sha256": "91c0b261ad8a9d1cefc79c20c9693da22b994e74fa95911e6cd08b4868590959"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/990 KCMIL_Charles_AECC_TW_M3_TS_990kcmil_spec_2025_08_25.pdf",
+      "sha256": "8ccfcac38583ced5f47f4408caee830b0140cb745063d6127adce2bbb52f3853"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/994 KCMIL_CosoPeak_AECC_TW_M3_TS_994.5kcmil_spec_2025_08_25.pdf",
+      "sha256": "2765ede7de88ad968b6628b867e49a3c889ead4369f5fb824a448638ec835365"
+    },
+    {
+      "path": "data/raw/conductors/tsconductor/996 KCMIL_RedButte_AECC_TW_M3_TS_995.7kcmil_spec_2025_08_25.pdf",
+      "sha256": "8c1b66e9a6b72f5d50174c14b845fc32f6851ce16c0577b9688d7b0b798bc6ec"
     }
   ],
   "tables": {
@@ -96,8 +716,8 @@
         "input_fields",
         "note"
       ],
-      "row_count": 12780,
-      "sha256": "c1c7a5567c32b92f3b0ca8e34100c65d1cf016f9c99bae790615f722a0c139d1"
+      "row_count": 15880,
+      "sha256": "cac469671d2b2253c6aefe5ddd794677763eea76cc44075e1bc8e6ee315f852e"
     },
     "conductors": {
       "columns": [
@@ -136,8 +756,8 @@
         "ampacity_200c_a",
         "ampacity_250c_a"
       ],
-      "row_count": 709,
-      "sha256": "67ae3ccd830b9044b1fc5e147abdabc888aeba0aac89d16dba9f5a7f321383d0"
+      "row_count": 864,
+      "sha256": "c0fb9b960b115ace0ac0479d670db46a4625b284fc10a6debcf3b59ceac1e874"
     },
     "ground_wire_positions": {
       "columns": [
@@ -188,8 +808,8 @@
         "path",
         "sha256"
       ],
-      "row_count": 10,
-      "sha256": "acda8a4930c7b66f640679af9e8daaffb362cbb61093b05909c54515b577ef46"
+      "row_count": 165,
+      "sha256": "68763024a1ae87e34265b5a4927780c796169909fd36397d85a6c1a1a95fb1aa"
     },
     "state_borders": {
       "columns": [

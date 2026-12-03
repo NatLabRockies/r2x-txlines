@@ -69,6 +69,15 @@ class BrowsingCatalog:
         self.repository = CatalogRepository(path, catalog_version=catalog_version)
         self.catalog_version = self.repository.catalog_version
 
+    def _manufacturer_estimated_gmr_ids(self) -> set[str]:
+        if "conductor_provenance" not in self.repository.manifest.get("tables", {}):
+            return set()
+        provenance = self.repository.table("conductor_provenance")
+        return set(provenance.loc[
+            (provenance["field"] == "gmr_ft") & (provenance["method"] == "estimated"),
+            "record_id",
+        ])
+
     def conductors(
         self, *, family: str | None = None, diameter_min_in: float | None = None,
         diameter_max_in: float | None = None,
@@ -91,6 +100,9 @@ class BrowsingCatalog:
             }))[0]
             for _, row in frame.iterrows()
         }
+        for record_id in self._manufacturer_estimated_gmr_ids():
+            if methods.get(record_id) == "published":
+                methods[record_id] = "manufacturer-estimated"
         if gmr_available is not None:
             available = frame["record_id"].map(lambda record_id: methods[record_id] != "missing")
             frame = frame[available == gmr_available]

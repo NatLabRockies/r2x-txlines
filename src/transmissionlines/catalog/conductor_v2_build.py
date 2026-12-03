@@ -1,5 +1,6 @@
 """Generate the PDF-backed conductor table in a separate versioned catalog."""
 
+import hashlib
 import json
 import shutil
 from collections import Counter
@@ -17,6 +18,7 @@ from transmissionlines.catalog.importer import sha256_file
 from transmissionlines.catalog.mechanical_area import resolve_areas
 from transmissionlines.catalog.pdf_tables import SourceRow, extract
 from transmissionlines.catalog.schemas import ConductorFieldProvenance, ConductorRecord
+from transmissionlines.catalog.tsconductor import extract_ts_conductor
 
 
 PINNED_SOURCES = {
@@ -31,6 +33,9 @@ PINNED_SOURCES = {
     "data/raw/conductors/ctcglobal/ACCC_ctc_us_size_us_units.pdf": "8f31bcbc7c3fc513b6998fba159045157894831a20b5e5ebf13d0556dad482d3",
     "data/raw/conductors/ctcglobal/ACCC_ctc_international_size_us_units.pdf": "26e59b51deea69ce49ef6d3e5286da00e7e1ac9f27d9fe3515f53b04fbc16362",
 }
+TS_SHEET_COUNT = 155
+TS_SOURCE_INVENTORY_SHA256 = "e221a0ad81fe5d88c2c79a73c8912811337b46218ec55e0da8f4d3310ccb9b42"
+TS_REFERENCE_PDFS = frozenset({"aecc_conductor_specifications.pdf", "aecc_tsconductor_catalog_rev3.0.pdf"})
 
 
 def _write_table(output: Path, name: str, rows: Iterable[dict[str, Any]], columns: list[str]) -> dict[str, Any]:
@@ -118,6 +123,18 @@ def build_conductor_catalog(root: str | Path, output: str | Path) -> dict[str, A
         if digest != PINNED_SOURCES[name]:
             raise ValueError(f"source checksum mismatch: {name}")
         source_info.append({"path": name, "sha256": digest})
+    ts_paths = sorted(
+        path for path in (raw / "tsconductor").iterdir()
+        if path.is_file() and path.suffix.casefold() == ".pdf" and path.name not in TS_REFERENCE_PDFS
+    )
+    ts_sources = [
+        {"path": path.relative_to(root).as_posix(), "sha256": sha256_file(path)}
+        for path in ts_paths
+    ]
+    inventory = "".join(f"{item['path']}\0{item['sha256']}\n" for item in ts_sources)
+    if len(ts_sources) != TS_SHEET_COUNT or hashlib.sha256(inventory.encode("utf-8")).hexdigest() != TS_SOURCE_INVENTORY_SHA256:
+        raise ValueError("TS Conductor source inventory checksum mismatch")
+    source_info.extend(ts_sources)
     hs285_rows = extract(sources[7])
     electrical_index: dict[tuple[str, str | None, str, str | None], SourceRow] = {}
     for row in hs285_rows:
@@ -150,6 +167,7 @@ def build_conductor_catalog(root: str | Path, output: str | Path) -> dict[str, A
             if electrical_row is None or electrical_row.page != source_row.page + 1:
                 raise ValueError(f"missing HS285 electrical match: {key}")
         projected.append(project_conductor(record, electrical_row=electrical_row))
+    projected.extend(extract_ts_conductor(path) for path in ts_paths)
     records = sorted((record for record, _ in projected), key=lambda record: record.record_id)
     if len({record.record_id for record in records}) != len(records):
         raise ValueError("duplicate v2 conductor identity")

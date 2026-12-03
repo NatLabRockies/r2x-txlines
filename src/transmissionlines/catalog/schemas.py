@@ -127,7 +127,7 @@ class ConductorFieldProvenance(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
     record_id: str
     field: str
-    method: Literal["published", "cross_pdf", "derived", "assumed"]
+    method: Literal["published", "cross_pdf", "derived", "assumed", "estimated"]
     source_id: str
     row_key: str
     source_sha256: str
