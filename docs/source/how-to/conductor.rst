@@ -41,5 +41,6 @@ components absent from the catalog. Electrical calculations need AC resistance
 and enough geometry for bundle properties; St. Clair also needs ampacity.
 For catalog records without a published GMR, the builder may estimate it from
 outer radius and emit a warning. Verify that approximation for engineering
-use. Assign the conductor to a circuit with ``build.tower``
+use. The builder also warns when the manufacturer labels its supplied GMR as
+estimated. Assign the conductor to a circuit with ``build.tower``
 (see :doc:`tower-configuration`).
