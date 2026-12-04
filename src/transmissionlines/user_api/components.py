@@ -1,5 +1,6 @@
 """Resolve selected cable measurements and configure reusable towers."""
 
+import warnings
 from collections.abc import Mapping, Sequence
 from typing import Any
 
@@ -41,7 +42,13 @@ def select_conductor(
         When no valid GMR is available or the supplied measurement is invalid.
     """
     record = catalog.select("conductors", record_id)
-    return conductor_from_record(record, catalog_version=catalog.catalog_version, gmr_ft=gmr_ft)
+    conductor = conductor_from_record(record, catalog_version=catalog.catalog_version, gmr_ft=gmr_ft)
+    if record_id in catalog._manufacturer_estimated_gmr_ids():
+        warnings.warn(
+            f"conductor {record_id!r}: using manufacturer-estimated GMR; verify for engineering use",
+            UserWarning, stacklevel=2,
+        )
+    return conductor
 
 
 def select_ground_wire(catalog: BrowsingCatalog, *, record_id: str) -> GroundWireSpec:

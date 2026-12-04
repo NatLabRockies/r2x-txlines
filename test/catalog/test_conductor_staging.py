@@ -52,7 +52,7 @@ def test_source_staging_keeps_constructions_and_missing_grades_distinct() -> Non
         acsr_aw=extract(base / "ACSR_AW.pdf"),
         acss=extract(PDF),
         aac=extract(base / "AAC.pdf"),
-        accc=extract(PDF.parents[1] / "ACCC_electrical_data_ctc.pdf"),
+        accc=extract(PDF.parents[1] / "ctcglobal/ACCC_ctc_us_size_us_units.pdf"),
         hs285_tw=extract(base / "ACSS Hs285.pdf"),
     )
     assert len({item.record_id for item in result.candidates}) == len(result.candidates)
@@ -208,7 +208,7 @@ def test_incompatible_preferred_tw_reports_values_before_using_fallback() -> Non
 
 
 def test_accc_uls_area_reuses_assumed_core_and_aac_published_area() -> None:
-    accc = next(row for row in extract(PDF.parents[1] / "ACCC_electrical_data_ctc.pdf")
+    accc = next(row for row in extract(PDF.parents[1] / "ctcglobal/ACCC_ctc_us_size_us_units.pdf")
                 if row.codeword == "IRVING")
     aac = extract(PDF.with_name("AAC.pdf"))[0]
     result = resolve_areas(stage_sources(accc=[accc], aac=[aac]))
@@ -230,7 +230,7 @@ def test_full_source_inventory_resolves_or_reports_every_candidate() -> None:
         acsr=extract(base / "ACSR.pdf"),
         acsr_aw=extract(base / "ACSR_AW.pdf"),
         acss=extract(PDF), aac=extract(base / "AAC.pdf"),
-        accc=extract(PDF.parents[1] / "ACCC_electrical_data_ctc.pdf"),
+        accc=extract(PDF.parents[1] / "ctcglobal/ACCC_ctc_us_size_us_units.pdf"),
         hs285_tw=extract(base / "ACSS Hs285.pdf"),
     )
     result = resolve_areas(staged, acsr_tw=extract(base / "ACSR_TW.pdf"),

@@ -43,11 +43,12 @@ electrical engine computes bundle GMR. It uses, in order, published catalog
 ``gmr_ft`` (when present), GMR derived from catalog internal reactance,
 an optional independently sourced ``gmr_ft`` supplied by the caller, a verified
 round ``6/1`` strand layout, and finally the overall-diameter approximation.
-An external value is rejected when the catalog already provides published GMR
-or internal reactance; it can replace either estimate. Without a diameter or
+An external value is rejected when the catalog already provides GMR
+or internal reactance; it can replace either locally calculated estimate. Without a diameter or
 another source, the cable GMR remains unavailable. Catalog browsing reports
-``published``, ``reactance-derived``, ``strand-estimated``,
+``published``, ``manufacturer-estimated``, ``reactance-derived``, ``strand-estimated``,
 ``radius-estimated``, or ``missing`` without emitting construction warnings.
+The user-facing builder warns when a supplied GMR is manufacturer-estimated.
 
 For a concentric round ``6/1`` ACSR, ACSR/AW, or ACSS row with source-backed
 aluminum and core strand diameters, the builder checks that the core is one

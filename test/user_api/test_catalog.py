@@ -31,6 +31,41 @@ def test_v1_ampacity_is_not_advertised_as_75c() -> None:
     assert catalog.conductors(ampacity_75c_min_a=1) == []
 
 
+def test_international_accc_variants_are_browsable_and_selectable() -> None:
+    catalog = build.open_catalog()
+    choices = catalog.conductors(family="ACCC")
+    oslo_ids = {row["record_id"] for row in choices if row["codeword"] == "OSLO"}
+    assert oslo_ids == {"ACCC:619.3:oslo:standard", "ACCC:619.3:oslo:uls"}
+    assert {row["record_id"] for row in choices if row["codeword"] == "HELSINKI"} == {
+        "ACCC:297.2:helsinki:standard",
+    }
+    conductor = build.conductor(catalog, record_id="ACCC:619.3:oslo:uls")
+    assert conductor.equipment.rated_strength_lb == pytest.approx(39100)
+
+
+def test_ts_conductors_are_browsable_and_selectable() -> None:
+    catalog = build.open_catalog()
+    choices = catalog.conductors(family="AECC")
+    assert len(choices) == 155
+    choice = next(row for row in choices if row["codeword"] == "GreatBlue")
+    assert choice["record_id"] == "AECC:119.65:greatblue:m1"
+    assert choice["ampacity_75c_a"] is None
+    assert choice["gmr_method"] == "manufacturer-estimated"
+    with pytest.warns(UserWarning, match="manufacturer-estimated GMR"):
+        conductor = build.conductor(catalog, record_id=choice["record_id"])
+    assert conductor.equipment.rated_strength_lb == pytest.approx(10510)
+
+
+@pytest.mark.parametrize("catalog_path", ["data/catalog/v1", "data/catalog/v2"])
+def test_conductor_discovery_and_selection_exclude_supplemental_costs(catalog_path: str) -> None:
+    catalog = build.open_catalog(catalog_path)
+    choice = catalog.conductors(family="ACSR")[0]
+    record = catalog.select("conductors", choice["record_id"])
+    cost_fields = {"conductor_cost_per_kft", "installation_cost_per_kft", "accessories_cost_per_kft"}
+    assert cost_fields.isdisjoint(choice)
+    assert cost_fields.isdisjoint(record.model_dump())
+
+
 def test_discovery_bounds_missing_values_and_empty_display() -> None:
     catalog = build.open_catalog()
     assert catalog.conductors(family="nonexistent") == []

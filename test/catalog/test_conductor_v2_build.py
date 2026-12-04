@@ -14,6 +14,44 @@ from transmissionlines.catalog.validation import validate_catalog
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def test_bundled_v2_validates_against_current_sources() -> None:
+    assert validate_catalog(ROOT / "data/catalog/v2", source_root=ROOT) == []
+
+
+def test_bundled_v2_includes_international_accc_variants() -> None:
+    repository = CatalogRepository(ROOT / "data/catalog/v2")
+    helsinki = repository.select_exact("conductors", record_id="ACCC:297.2:helsinki:standard")
+    standard = repository.select_exact("conductors", record_id="ACCC:619.3:oslo:standard")
+    uls = repository.select_exact("conductors", record_id="ACCC:619.3:oslo:uls")
+    assert helsinki["rated_strength_lb"] == "15500.0"
+    assert standard["rated_strength_lb"] == "33300.0"
+    assert uls["rated_strength_lb"] == "39100.0"
+    assert uls["source_id"] == standard["source_id"]
+    assert repository.select_exact("conductors", record_id="ACCC:609.5:irving:uls")["rated_strength_lb"] == "39000.0"
+    provenance = repository.table("conductor_provenance")
+    source = provenance[(provenance.record_id == uls["record_id"])
+                        & (provenance.field == "rated_strength_lb")].iloc[0]
+    assert source.raw_value == "39.1"
+    assert source.source_sha256 == uls["source_id"]
+
+
+def test_bundled_v2_includes_all_ts_sheets_with_estimated_gmr_provenance() -> None:
+    repository = CatalogRepository(ROOT / "data/catalog/v2")
+    conductors = repository.table("conductors")
+    ts = conductors[conductors.family == "AECC"]
+    assert len(ts) == 155
+    greatblue = repository.select_exact("conductors", record_id="AECC:119.65:greatblue:m1")
+    assert greatblue["rated_strength_lb"] == "10510.00"
+    assert greatblue["ampacity_180c_a"] == "451"
+    assert greatblue["ampacity_75c_a"] is None
+    provenance = repository.table("conductor_provenance")
+    gmr = provenance[(provenance.record_id == greatblue["record_id"])
+                     & (provenance.field == "gmr_ft")].iloc[0]
+    assert gmr.source_header == "GMR (estimated)"
+    assert gmr.method == "estimated"
+    assert "estimated" in gmr.note.lower()
+
+
 def test_build_v2_preserves_v1_and_publishes_auditable_conductors(tmp_path: Path) -> None:
     v1 = ROOT / "data/catalog/v1"
     original = {file.name: file.read_bytes() for file in v1.iterdir() if file.is_file()}
@@ -36,8 +74,9 @@ def test_build_v2_preserves_v1_and_publishes_auditable_conductors(tmp_path: Path
     provenance = pd.read_parquet(output / "conductor_provenance.parquet")
     issues = pd.read_parquet(output / "conductor_issues.parquet")
     crosswalk = pd.read_parquet(output / "conductor_crosswalk.parquet")
-    assert len(conductors) == 641
-    assert len(conductors.record_id.unique()) == 641
+    assert len(conductors) == 864
+    assert len(conductors.record_id.unique()) == 864
+    assert len(conductors[conductors.family == "AECC"]) == 155
     assert conductors[conductors.family == "ACSR"].gmr_ft.isna().all()
     raven = conductors[conductors.record_id == "ACSR:1/0:raven:standard:6/1"].iloc[0]
     assert raven.strand_diameter_al_in == "0.1327"
@@ -45,23 +84,23 @@ def test_build_v2_preserves_v1_and_publishes_auditable_conductors(tmp_path: Path
     assert set(provenance[(provenance.record_id == raven.record_id)
                           & (provenance.field == "strand_diameter_core_in")].source_field) == {"strand_diameter_stl_in"}
     assert conductors[conductors.family == "ACCC"].gmr_ft.notna().any()
-    assert set(provenance[provenance.field == "gmr_ft"].method) == {"published"}
+    assert set(provenance[provenance.field == "gmr_ft"].method) == {"published", "estimated"}
     tw = conductors[conductors.family == "ACSS/TW"]
     assert len(tw) == 216
     assert tw.dc_resistance_20c_ohm_kft.notna().all()
     assert tw.ampacity_200c_a.notna().all()
-    assert len(provenance) > 641
+    assert len(provenance) > 864
     assert set(provenance.record_id).issubset(set(conductors.record_id))
     assert set(issues.reason) >= {"tw_area_rounding_difference", "incompatible_tw_area", "missing_strength"}
     assert len(issues[issues.reason == "tw_area_rounding_difference"]) == 31
-    assert len(issues[issues.reason == "missing_strength"]) == 8
+    assert len(issues[issues.reason == "missing_strength"]) == 22
     assert len(crosswalk) == 161
     assert (crosswalk.status == "mapped").any()
     assert set(crosswalk[crosswalk.family.isin(["AAAC", "ACAR"])].status) == {"excluded_family"}
     assert crosswalk[crosswalk.status != "mapped"].new_record_id.isna().all()
     assert crosswalk[crosswalk.status == "mapped"].new_record_id.isin(conductors.record_id).all()
     assert all(source["sha256"] for source in manifest["sources"])
-    assert len(manifest["sources"]) == 9
+    assert len(manifest["sources"]) == 165
     bluebird = conductors[(conductors.family == "ACSR") & (conductors.codeword == "Bluebird")].iloc[0]
     assert bluebird.total_area_in2 == "1.8309"
     assert set(provenance[(provenance.record_id == bluebird.record_id)
@@ -97,6 +136,16 @@ def test_build_v2_rejects_changed_source_before_writing(tmp_path: Path) -> None:
 
     with pytest.raises(ValueError, match="source checksum"):
         build_conductor_catalog(tmp_path, output)
+    assert not output.exists()
+
+
+def test_build_v2_rejects_changed_ts_source_inventory(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.setattr(
+        "transmissionlines.catalog.conductor_v2_build.TS_SOURCE_INVENTORY_SHA256", "0" * 64
+    )
+    output = tmp_path / "v2"
+    with pytest.raises(ValueError, match="TS Conductor source inventory checksum"):
+        build_conductor_catalog(ROOT, output)
     assert not output.exists()
 
 

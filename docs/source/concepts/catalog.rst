@@ -31,7 +31,7 @@ V2 conductor rows distinguish ``family``, ``codeword``, ``size``, and
 ``variant``. They expose weight in lb/kft, rated strength in lb, and total
 material area in in2, with nullable values and per-field provenance.
 ``BareConductorEquipment`` converts these to lbf/kft, lbf, and in2 quantity
-types. No modulus or thermal expansion is inferred from the PDFs; provide
+types. Modulus and thermal expansion are not mapped into the catalog; provide
 those independently for sag. Runtime AC resistance uses published 75 C, then
 50 C, then 25 C values; only published 75 C ampacity maps to the unqualified
 equipment field. Higher-temperature ratings stay in the catalog.

@@ -1,7 +1,7 @@
 Phase Conductors
 ================
 
-The default v2 catalog contains 641 PDF-backed conductors. Select a specific
+The default v2 catalog contains 864 PDF-backed conductors. Select a specific
 ``record_id`` or an exact combination of family, codeword, size, and variant;
 see :doc:`../how-to/conductor`. The ``ACCC`` family has standard and ULS
 variants, ACSS has strength variants, and ACSS/TW contains shaped-wire rows. A codeword
@@ -23,7 +23,7 @@ unqualified ``ampacity`` field.
      - 56
      - 75 C AC resistance and ampacity; 20 C DC resistance
    * - ACCC
-     - 48
+     - 116
      - Standard and ULS; 25/200 C AC resistance, 75/180/200 C ampacity
    * - ACSR
      - 68
@@ -37,6 +37,23 @@ unqualified ``ampacity`` field.
    * - ACSS/TW
      - 216
      - Shaped-wire variants; 25/50/75 C AC resistance, 75/200 C ampacity
+   * - AECC
+     - 155
+     - TS Conductor M1 and TW M3; 25/75 C AC resistance, 180/200 C ampacity
+
+ACCC includes US-size and international-size designs from the CTC sheets in US
+units; they are separate designs, not aliases. ULS rows exist only where the
+sheet publishes a ULS strength. Their weight and core geometry use the
+standard-row values as approximations. The US-size sheet specifies 60 Hz and
+the international-size sheet 50 Hz for reactance and ampacity conditions;
+consult the source conditions before comparing ratings.
+
+The AECC sheets label their GMR values as estimated. The catalog reports
+``manufacturer-estimated`` and the builder warns when using these values.
+Source provenance records this distinction. Most AECC sheets use
+60 Hz; BeaverCreek uses 50 Hz. Its reactances are normalized to 60 Hz, while
+its resistance and ampacity retain their source frequency and conditions.
+AECC sheets do not provide a 75 C ampacity, so that catalog field remains null.
 
 Selecting a v2 record
 ---------------------

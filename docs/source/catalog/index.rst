@@ -1,7 +1,7 @@
 Catalog
 ========
 
-The default ``data/catalog/v2`` contains 641 PDF-backed conductor records and
+The default ``data/catalog/v2`` contains 864 PDF-backed conductor records and
 retains the tower workbook's 70 geometries, 27 ground wires, and other
 non-conductor tables. ``data/catalog/v1`` preserves the historical workbook
 snapshot with 161 phase conductors. The phase-conductor page leads with v2 and
